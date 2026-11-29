@@ -1,7 +1,13 @@
 {
  "blacklist": [],
  "protected": {},
- "requests": [],
+ "requests": [
+  {
+   "done": false,
+   "kind": "research",
+   "t": 1795991034.7323327
+  }
+ ],
  "settings": {},
  "slots": {}
 }
