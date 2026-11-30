@@ -14,73 +14,73 @@
  },
  "slots": {
   "RD1": {
-   "cycle": 2,
+   "cycle": 3,
    "name": null,
    "spec_id": null,
    "status": "EMPTY"
   },
   "RD10": {
-   "cycle": 2,
+   "cycle": 3,
    "name": null,
    "spec_id": null,
    "status": "EMPTY"
   },
   "RD11": {
-   "cycle": 2,
+   "cycle": 3,
    "name": null,
    "spec_id": null,
    "status": "EMPTY"
   },
   "RD12": {
-   "cycle": 2,
+   "cycle": 3,
    "name": null,
    "spec_id": null,
    "status": "EMPTY"
   },
   "RD2": {
-   "cycle": 2,
+   "cycle": 3,
    "name": null,
    "spec_id": null,
    "status": "EMPTY"
   },
   "RD3": {
-   "cycle": 2,
+   "cycle": 3,
    "name": null,
    "spec_id": null,
    "status": "EMPTY"
   },
   "RD4": {
-   "cycle": 2,
-   "name": null,
-   "spec_id": null,
-   "status": "EMPTY"
+   "cycle": 3,
+   "name": "1h Consolidation Breakout × Ribbon #530",
+   "spec_id": "e727a57102",
+   "status": "CAND"
   },
   "RD5": {
-   "cycle": 2,
-   "name": null,
-   "spec_id": null,
-   "status": "EMPTY"
+   "cycle": 3,
+   "name": "Ribbon #530 · v4",
+   "spec_id": "5945029ac8",
+   "status": "CAND"
   },
   "RD6": {
-   "cycle": 2,
-   "name": null,
-   "spec_id": null,
-   "status": "EMPTY"
+   "cycle": 3,
+   "name": "1h Consolidation Breakout · v4",
+   "spec_id": "ffda226625",
+   "status": "CAND"
   },
   "RD7": {
-   "cycle": 2,
-   "name": null,
-   "spec_id": null,
-   "status": "EMPTY"
+   "cycle": 3,
+   "name": "Session #522 · fix72",
+   "spec_id": "56c8733644",
+   "status": "CAND"
   },
   "RD8": {
-   "cycle": 2,
-   "name": null,
-   "spec_id": null,
-   "status": "EMPTY"
+   "cycle": 3,
+   "name": "Ribbon #906 fix",
+   "spec_id": "91cffdf1be",
+   "status": "CAND"
   },
   "RD9": {
-   "cycle": 2,
+   "cycle": 3,
    "name": null,
    "spec_id": null,
    "status": "EMPTY"
