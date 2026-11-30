@@ -1,5 +1,304 @@
 {
- "cycle": 2,
- "set": "2026-11-30T02:26Z",
- "slots": {}
+ "cycle": 3,
+ "set": "2026-11-30T16:19Z",
+ "slots": {
+  "RD4": {
+   "cycle0": 3,
+   "prescreen": {
+    "avg": 0.4234,
+    "n": 1357,
+    "t": 9.371,
+    "tf": "1h"
+   },
+   "set": "2026-11-30T16:19Z",
+   "spec": {
+    "all": [
+     [
+      "close",
+      "x>",
+      "hh:24"
+     ],
+     [
+      "volr:14",
+      ">",
+      1.5
+     ],
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ]
+    ],
+    "cooldown": 12,
+    "created": "2026-11-30T16:19Z",
+    "id": "RD4",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "crossover",
+    "name": "1h Consolidation Breakout × Ribbon #530",
+    "origin": "crossover",
+    "parent": "b111d05bdf",
+    "stop": {
+     "k": 1.8,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+   },
+   "spec_id": "e727a57102"
+  },
+  "RD5": {
+   "cycle0": 3,
+   "prescreen": {
+    "avg": 0.3395,
+    "n": 1989,
+    "t": 9.272,
+    "tf": "15m"
+   },
+   "set": "2026-11-30T16:19Z",
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      28.6
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "body",
+      ">",
+      0.4
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T16:19Z",
+    "family": "ribbon",
+    "id": "RD5",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "add_filter",
+    "name": "Ribbon #530 · v4",
+    "origin": "mutation",
+    "parent": "3b8990d248",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "5945029ac8"
+  },
+  "RD6": {
+   "cycle0": 3,
+   "prescreen": {
+    "avg": 0.3749,
+    "n": 1056,
+    "t": 7.365,
+    "tf": "1h"
+   },
+   "set": "2026-11-30T16:19Z",
+   "spec": {
+    "all": [
+     [
+      "atrp:14",
+      "<",
+      2.5
+     ],
+     [
+      "close",
+      "x>",
+      "hh:24"
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 12,
+    "created": "2026-11-30T16:19Z",
+    "id": "RD6",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "drop",
+    "name": "1h Consolidation Breakout · v4",
+    "origin": "mutation",
+    "parent": "b111d05bdf",
+    "stop": {
+     "k": 1.8,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+   },
+   "spec_id": "ffda226625"
+  },
+  "RD7": {
+   "cycle0": 3,
+   "prescreen": {
+    "avg": 0.6955,
+    "n": 127,
+    "t": 4.375,
+    "tf": "4h"
+   },
+   "set": "2026-11-30T16:19Z",
+   "spec": {
+    "all": [
+     [
+      "hour",
+      ">=",
+      8.8
+     ],
+     [
+      "hour",
+      "<",
+      16.0
+     ],
+     [
+      "close",
+      ">",
+      "hh:10"
+     ],
+     [
+      "volr:20",
+      ">",
+      1.5
+     ],
+     [
+      "adx:14",
+      ">",
+      18.0
+     ],
+     [
+      "htf:1d:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 6,
+    "created": "2026-11-30T16:19Z",
+    "family": "session",
+    "id": "RD7",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "move": "tighten",
+    "name": "Session #522 · fix72",
+    "origin": "improve",
+    "parent": "6f0908e09d",
+    "stop": {
+     "k": 1.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "4h"
+    ],
+    "why": "session idea (guided random search)"
+   },
+   "spec_id": "56c8733644"
+  },
+  "RD8": {
+   "cycle0": 3,
+   "prescreen": {
+    "avg": 0.3189,
+    "n": 1931,
+    "t": 8.744,
+    "tf": "15m"
+   },
+   "set": "2026-11-30T16:19Z",
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      22.0
+     ],
+     [
+      "htf:1h:trend",
+      "==",
+      1.0
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.35
+     ]
+    ],
+    "cooldown": 6,
+    "created": "2026-11-30T16:19Z",
+    "id": "RD8",
+    "max_stop_atr": 5.0,
+    "min_risk_pct": 0.5,
+    "name": "Ribbon #906 fix",
+    "origin": "ai-fix:groq",
+    "parent": "Ribbon #906",
+    "parent_name": "Ribbon #906",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "5m",
+     "15m"
+    ],
+    "why": "adds 1h trend filter and tighter ATR‑volatility threshold, widens stop to cut premature exits and reduce drawdown"
+   },
+   "spec_id": "91cffdf1be"
+  }
+ }
 }
