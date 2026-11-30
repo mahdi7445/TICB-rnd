@@ -1,25 +1,28 @@
 {
  "ai": {
   "analysis": [
-   "[Google Gemini] Volatility compression periods on lower timeframes (5m/15m) often precede strong directional breakouts, reducing chop risk if filtered by higher-timeframe trends.",
-   "[Google Gemini] Requiring relative volume spikes (volr > 1.5) on breakout bars prevents false breakouts during low-liquidity market regimes.",
-   "[Google Gemini] Using ATR contraction (atrp) as a pre-condition ensures trades only fire when risk is tight, maximizing R-multiple potential upon expansion.",
-   "[Google Gemini] Tight swing or ATR stops on low timeframes must satisfy minimum risk thresholds to avoid fee-heavy micro-stop losses.",
-   "[Groq (free tier)] Low‑timeframe signals often fire on noise, leading to tiny stops that are eaten by fees; adding a higher‑timeframe trend filter can prune false entries.",
-   "[Groq (free tier)] Many losing trades occur when volume is weak; requiring a minimum volume‑ratio or a minimum bar range (ATR) helps avoid low‑liquidity entries.",
-   "[Groq (free tier)] Counter‑trend patterns such as bullish engulfing on a higher‑timeframe downtrend cause reversals; enforcing same‑direction trend across at least two timeframes improves win rate.",
-   "[Google Gemini] On lower timeframes (5m, 15m), high execution drag and fee impact erode small R-multiple targets unless HTF trend filter (1h/4h) is strictly enforced.",
-   "[Google Gemini] Pullback signals entering during low volume often fail immediately; pairing pullback triggers (RSI dip/cross or pinbar) with volume expansion (volr > 1.2) ensures active momentum.",
-   "[Google Gemini] Tight candle stops without buffers lead to premature stop-outs due to market noise on 5m bars; incorporating ATR multipliers (k>=1.5) or swing buffers improves trade survival rate.",
-   "[Groq (free tier)] Many losses stem from tiny ATR stops that get eaten by fees; using a larger ATR multiplier and filtering out low‑volatility bars can reduce fee drag.",
-   "[Groq (free tier)] Counter‑trend entries during choppy periods cause early exits; aligning entries with higher‑timeframe trend direction improves trade directionality."
+   "[Groq (free tier)] Many losing trades stem from tiny stops that get eaten by fees; using ATR‑based stops with a modest multiplier reduces stop‑out frequency.",
+   "[Groq (free tier)] High drawdowns and long losing streaks are caused by signals entering during low‑volatility consolidation; adding a minimum range or ATR‑percentage filter helps avoid choppy markets.",
+   "[Groq (free tier)] Pure trend‑following on a single timeframe often trades against higher‑timeframe bias; confirming with a 1h/4h trend flag cuts counter‑trend entries.",
+   "[Groq (free tier)] Signals that rely only on price crossing EMA levels generate many false breakouts; combining with volume‑ratio and ADX strength filters improves signal quality."
   ],
-  "at": 1795991449.0451317,
+  "at": 1796005613.8171554,
   "audit": {
-   "actions": [],
-   "by": "",
-   "calls": {},
-   "issues": []
+   "actions": [
+    "Replenish credits and resolve errors for Claude, OpenAI, DeepSeek, Grok, Groq, and OpenRouter",
+    "Investigate and fix data pipeline issue causing null trading reports",
+    "Implement automated API usage monitoring and auto-topping quota alerts",
+    "Add failover routing and load-balancing across multi-model providers to prevent research outages"
+   ],
+   "by": "gemini",
+   "calls": {
+    "gemini": 1
+   },
+   "issues": [
+    "[Google Gemini] Missing trading performance data (overall and bots fields are null)",
+    "[Google Gemini] Severe AI research bottleneck: 6 out of 7 model providers are down or out of quota",
+    "[Google Gemini] Single point of failure in research ensemble (only Gemini is active)"
+   ]
   },
   "error": "",
   "key_seen": true,
@@ -27,7 +30,6 @@
   "model": "claude-sonnet-5-5",
   "providers": {
    "claude": {
-    "covered_by": "gemini",
     "error": "HTTP 400 — درخواست/اعتبار حساب مشکل دارد (مثلاً اعتبار تمام شده یا نام مدل نادرست) — Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.",
     "kind": "credit",
     "model": "claude-sonnet-5-5",
@@ -35,19 +37,18 @@
     "used": false
    },
    "deepseek": {
-    "covered_by": "groq",
-    "error": "HTTP 402 — اعتبار حساب تمام شده — Insufficient Balance (request_id: 4926cb6d-3f0c-4fbf-a8e0-fb65d59a8056)",
+    "error": "HTTP 402 — اعتبار حساب تمام شده — Insufficient Balance (request_id: 5874f4c6-6be4-4263-91b6-b91f610011fc)",
     "kind": "credit",
     "model": "deepseek-chat",
     "n": 0,
     "used": false
    },
    "gemini": {
-    "error": "",
-    "kind": "",
+    "error": "reply was not valid JSON",
+    "kind": "format",
     "model": "gemini-3.6-flash",
-    "n": 6,
-    "used": true
+    "n": 0,
+    "used": false
    },
    "grok": {
     "error": "HTTP 403 — کلید اجازه‌ی این مدل/عملیات را ندارد یا اعتبار ندارد — Your newly created team doesn't have any credits or licenses yet. You can purchase those on https://console.x.ai/team/609d7202-5f07-4799-95b",
@@ -60,7 +61,7 @@
     "error": "",
     "kind": "",
     "model": "llama-3.3-70b-versatile",
-    "n": 0,
+    "n": 7,
     "used": true
    },
    "openai": {
@@ -83,130 +84,89 @@
  },
  "ai_calls_by": {
   "2026-11-30": {
-   "claude": 2,
-   "deepseek": 2,
-   "gemini": 6,
-   "grok": 2,
-   "groq": 4,
-   "openai": 2,
-   "openrouter": 2
+   "claude": 3,
+   "deepseek": 3,
+   "gemini": 8,
+   "grok": 3,
+   "groq": 6,
+   "openai": 3,
+   "openrouter": 3
   }
  },
  "ai_calls_today": {
-  "2026-11-30": 20
+  "2026-11-30": 29
  },
  "ai_health": {
   "claude": {
-   "fails": 1,
+   "fails": 2,
    "kind": "credit",
    "last_err": "HTTP 400 — درخواست/اعتبار حساب مشکل دارد (مثلاً اعتبار تمام شده یا نام مدل نادرست) — Your credit balance is too low to access the Anthropic API. Please go to Pl",
-   "last_fail": 1795989131.1969986,
-   "until": 1795992731.1969986
+   "last_fail": 1796003668.9054372,
+   "until": 1796014468.9054372
   },
   "deepseek": {
-   "fails": 1,
+   "fails": 2,
    "kind": "credit",
-   "last_err": "HTTP 402 — اعتبار حساب تمام شده — Insufficient Balance (request_id: 4926cb6d-3f0c-4fbf-a8e0-fb65d59a8056)",
-   "last_fail": 1795989131.6613522,
-   "until": 1795992731.6613522
+   "last_err": "HTTP 402 — اعتبار حساب تمام شده — Insufficient Balance (request_id: 5874f4c6-6be4-4263-91b6-b91f610011fc)",
+   "last_fail": 1796003669.4057848,
+   "until": 1796014469.4057848
   },
   "gemini": {
-   "fails": 1,
-   "kind": "transient",
-   "last_err": "TimeoutError: The read operation timed out",
-   "last_fail": 1795989472.1305022,
-   "last_ok": 1795989225.961926,
-   "until": 1795989772.1305022
-  },
-  "grok": {
-   "fails": 1,
-   "kind": "credit",
-   "last_err": "HTTP 403 — کلید اجازه‌ی این مدل/عملیات را ندارد یا اعتبار ندارد — Your newly created team doesn't have any credits or licenses yet. You can purchase those on ht",
-   "last_fail": 1795989131.0600998,
-   "until": 1795992731.0600998
-  },
-  "groq": {
    "fails": 0,
    "kind": "",
    "last_err": "",
-   "last_ok": 1795989476.6692526,
+   "last_fail": 1795989472.1305022,
+   "last_ok": 1796003746.3148465,
    "until": 0
   },
-  "openai": {
-   "fails": 1,
+  "grok": {
+   "fails": 2,
    "kind": "credit",
-   "last_err": "HTTP 429 — سقف نرخ/اعتبار پر شده — You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/bil",
-   "last_fail": 1795989131.9592412,
-   "until": 1795992731.9592412
+   "last_err": "HTTP 403 — کلید اجازه‌ی این مدل/عملیات را ندارد یا اعتبار ندارد — Your newly created team doesn't have any credits or licenses yet. You can purchase those on ht",
+   "last_fail": 1796003668.7763689,
+   "until": 1796014468.7763689
   },
-  "openrouter": {
+  "groq": {
    "fails": 1,
    "kind": "other",
+   "last_err": "HTTP 413 — Request too large for model `openai/gpt-oss-120b` in organization `org_01m7ctfceyeh8rfss3gs9sqvzf` service tier `on_demand` on tokens per mi",
+   "last_fail": 1796003728.322219,
+   "last_ok": 1796003675.2664256,
+   "until": 1796005528.322219
+  },
+  "openai": {
+   "fails": 2,
+   "kind": "credit",
+   "last_err": "HTTP 429 — سقف نرخ/اعتبار پر شده — You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/bil",
+   "last_fail": 1796003669.5789845,
+   "until": 1796014469.5789845
+  },
+  "openrouter": {
+   "fails": 2,
+   "kind": "other",
    "last_err": "empty reply",
-   "last_fail": 1795989137.6706212,
-   "until": 1795990937.6706212
+   "last_fail": 1796003678.2734647,
+   "until": 1796010878.2734647
   }
  },
  "ai_hints": [
   {
-   "desc": "[gemini] Prevents fee erosion on low timeframe signals by enforcing a minimum stop distance.",
-   "key": "nat_min_stop_pct",
+   "desc": "[groq] Limits total daily signals to keep noise down while still allowing ~1‑2 signals per symbol on 5m/15m timeframes",
+   "key": "mx_signal_day",
    "section": "sgnl",
-   "value": 0.25
+   "value": 12
   },
   {
-   "desc": "[gemini] Imposes baseline cooldown to prevent signal clustering during volatile breakout candles.",
-   "key": "mx_sgnl_cd",
-   "section": "sgnl",
-   "value": 6
-  },
-  {
-   "desc": "[groq] Cap daily signals per symbol to keep average trade quality while still allowing ~1 signal per day per TF.",
-   "key": "mx_sgnl_day",
+   "desc": "[groq] Enforces a minimum 6‑bar cooldown to prevent overtrading on very low timeframes",
+   "key": "mx_signal_cd",
    "section": "sgnl",
    "value": 6
   },
   {
-   "desc": "[groq] Shorten cooldown to 5 bars to increase signal frequency without over‑exposing to repeated noise.",
-   "key": "mx_sgnl_cd",
-   "section": "sgnl",
-   "value": 5
-  },
-  {
-   "desc": "[groq] Limit ATR‑based stops to ≤3.5 × ATR to avoid excessive stop sizes that erode R‑ratio on volatile low‑TF bars.",
-   "key": "mx_ticb_maxstop",
+   "desc": "[groq] Caps ATR stop multiplier at 3.5 to avoid excessive risk on volatile 4h moves while still protecting against whipsaws",
+   "key": "mx_stop_maxstop",
    "section": "ticb",
    "value": 3.5
-  },
-  {
-   "desc": "[gemini] Enforces a minimum stop size floor to protect lower timeframe trades from fee drag.",
-   "key": "nat_min_stop_pct",
-   "section": "sgnl",
-   "value": 0.25
-  },
-  {
-   "desc": "[gemini] Slightly extends cooldown on 5m strategies to prevent repeated entries during choppy range expansions.",
-   "key": "mx_5m_cd",
-   "section": "ticb",
-   "value": 8
-  },
-  {
-   "desc": "[groq] Raise daily volume‑ratio threshold to cut out low‑liquidity bars that cause slippage",
-   "key": "mx_volr_day",
-   "section": "sgnl",
-   "value": 1.3
-  },
-  {
-   "desc": "[groq] Cool‑down on volume spikes prevents overtrading after a big move",
-   "key": "mx_volr_cd",
-   "section": "sgnl",
-   "value": 1.2
-  },
-  {
-   "desc": "[groq] Require minimum stop distance of 0.5% of price to avoid fee‑eaten tiny stops",
-   "key": "nat_min_stop_pct",
-   "section": "ticb",
-   "value": 0.5
   }
  ],
  "archive": [
@@ -274,6 +234,185 @@
   },
   {
    "fails": [
+    "dd",
+    "streak",
+    "gwin",
+    "gpf"
+   ],
+   "score": 6.08678978474201,
+   "spec": {
+    "all": [
+     [
+      "hour",
+      ">=",
+      8.0
+     ],
+     [
+      "hour",
+      "<",
+      16.0
+     ],
+     [
+      "close",
+      ">",
+      "hh:10"
+     ],
+     [
+      "volr:20",
+      ">",
+      1.5
+     ],
+     [
+      "adx:14",
+      ">",
+      18.0
+     ],
+     [
+      "htf:1d:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 6,
+    "created": "2026-11-30T02:26Z",
+    "family": "session",
+    "id": "RD7",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "name": "Session #522",
+    "origin": "search",
+    "stop": {
+     "k": 1.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "4h"
+    ],
+    "why": "session idea (guided random search)"
+   },
+   "spec_id": "6f0908e09d",
+   "status": "FAIL"
+  },
+  {
+   "fails": [
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf"
+   ],
+   "score": 5.8530884289563465,
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      28.6
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T02:26Z",
+    "family": "ribbon",
+    "id": "RD3",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "tweak",
+    "name": "Ribbon #530 · v2",
+    "origin": "mutation",
+    "parent": "92c24fa98e",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "3b8990d248",
+   "status": "FAIL"
+  },
+  {
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf"
+   ],
+   "score": 5.4844503214690405,
+   "spec": {
+    "all": [
+     [
+      "atrp:14",
+      "<",
+      1.75
+     ],
+     [
+      "close",
+      "x>",
+      "hh:24"
+     ],
+     [
+      "volr:14",
+      ">",
+      1.5
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 12,
+    "created": "2026-11-30T02:26Z",
+    "id": "RD11",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "tighten",
+    "name": "1h Consolidation Breakout · fix68",
+    "origin": "improve",
+    "parent": "b111d05bdf",
+    "stop": {
+     "k": 1.8,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+   },
+   "spec_id": "4ecf765f53",
+   "status": "FAIL"
+  },
+  {
+   "fails": [
     "win",
     "pf_min",
     "dd",
@@ -322,6 +461,197 @@
     "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
    },
    "spec_id": "b111d05bdf",
+   "status": "FAIL"
+  },
+  {
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf"
+   ],
+   "score": 4.6277250668920775,
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      22.0
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.3
+     ]
+    ],
+    "cooldown": 6,
+    "created": "2026-11-30T02:26Z",
+    "id": "RD1",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "name": "Ribbon #906 v2",
+    "origin": "ai-fix:groq",
+    "parent": "Ribbon #906",
+    "parent_name": "Ribbon #906",
+    "stop": {
+     "k": 2.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "5m",
+     "15m"
+    ],
+    "why": "Adds a minimum ATR filter to avoid tiny stops and switches to ATR stop for more realistic risk, reducing drawdown and streaks"
+   },
+   "spec_id": "ccd056e25a",
+   "status": "FAIL"
+  },
+  {
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf",
+    "gtrend"
+   ],
+   "score": 4.566995830044589,
+   "spec": {
+    "all": [
+     [
+      "rsi:2",
+      "<",
+      19.5
+     ],
+     [
+      "close",
+      ">",
+      "sma:200"
+     ],
+     [
+      "close",
+      "<",
+      "ema:5"
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "volr:20",
+      ">",
+      1.2
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T02:26Z",
+    "family": "rsi2",
+    "id": "RD5",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "move": "tweak",
+    "name": "Rsi2 #862 · v6",
+    "origin": "mutation",
+    "parent": "cb957ee764",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "rsi2 idea (guided random search)"
+   },
+   "spec_id": "b259747b64",
+   "status": "FAIL"
+  },
+  {
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf"
+   ],
+   "score": 4.496477540743344,
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      22.0
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ]
+    ],
+    "cooldown": 12,
+    "created": "2026-11-30T02:26Z",
+    "family": "ribbon",
+    "id": "RD2",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "cooldown",
+    "name": "Ribbon #530 · fix64",
+    "origin": "improve",
+    "parent": "92c24fa98e",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "7cd7ab320f",
    "status": "FAIL"
   },
   {
@@ -505,6 +835,192 @@
     "pf_min",
     "dd",
     "streak",
+    "gwin",
+    "gpf",
+    "gtrend"
+   ],
+   "score": 4.054754968072793,
+   "spec": {
+    "all": [
+     [
+      "rsi:2",
+      "<",
+      15.0
+     ],
+     [
+      "close",
+      ">",
+      "sma:200"
+     ],
+     [
+      "close",
+      "<",
+      "ema:5"
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "volr:20",
+      ">",
+      1.2
+     ],
+     [
+      "body",
+      ">",
+      0.4
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T02:26Z",
+    "family": "rsi2",
+    "id": "RD8",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "move": "add_filter",
+    "name": "Rsi2 #862 · v7",
+    "origin": "mutation",
+    "parent": "cb957ee764",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "rsi2 idea (guided random search)"
+   },
+   "spec_id": "9744de2a3e",
+   "status": "FAIL"
+  },
+  {
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf",
+    "gtrend"
+   ],
+   "score": 3.9318575245260297,
+   "spec": {
+    "all": [
+     [
+      "ret:5",
+      ">",
+      1.5
+     ],
+     [
+      "rng",
+      ">",
+      1.2
+     ],
+     [
+      "closepos",
+      ">",
+      0.75
+     ],
+     [
+      "volr:20",
+      ">",
+      1.2
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T02:26Z",
+    "family": "momentum",
+    "id": "RD6",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "move": "wider_stop",
+    "name": "Momentum #765 · fix3",
+    "origin": "improve",
+    "parent": "294d440cb7",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "momentum idea (guided random search)"
+   },
+   "spec_id": "13a90ba458",
+   "status": "FAIL"
+  },
+  {
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "t",
+    "gwin",
+    "gpf"
+   ],
+   "score": 3.7711438777566344,
+   "spec": {
+    "all": [
+     [
+      "atrp:20",
+      "<",
+      1.5
+     ],
+     [
+      "close",
+      "x>",
+      "ema:20"
+     ],
+     [
+      "rsi:14",
+      ">",
+      45.0
+     ],
+     [
+      "rsi:14",
+      "<",
+      55.0
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ],
+     [
+      "volr:14",
+      ">",
+      1.2
+     ]
+    ],
+    "cooldown": 8,
+    "created": "2026-11-30T02:26Z",
+    "id": "RD10",
+    "max_stop_atr": 3.0,
+    "min_risk_pct": 0.25,
+    "name": "15m Squeeze Pullback",
+    "origin": "ai:groq",
+    "stop": {
+     "buf": 0.15,
+     "kind": "swing",
+     "n": 10
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "Captures breakout from low volatility squeeze; EMA pull‑back and tight RSI range filter false spikes"
+   },
+   "spec_id": "3198ed4dfb",
+   "status": "FAIL"
+  },
+  {
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
     "t",
     "gwin",
     "gpf",
@@ -553,370 +1069,10 @@
    },
    "spec_id": "4e9d4739c1",
    "status": "FAIL"
-  },
-  {
-   "fails": [
-    "pf_min",
-    "dd",
-    "streak",
-    "avg",
-    "t",
-    "split",
-    "gwin",
-    "gpf"
-   ],
-   "score": 2.9868807936220847,
-   "spec": {
-    "all": [
-     [
-      "close",
-      ">",
-      "ema:200"
-     ],
-     [
-      "rsi:14",
-      ">",
-      50.0
-     ],
-     [
-      "atrp:14",
-      "<",
-      2.0
-     ],
-     [
-      "volr:14",
-      ">",
-      1.2
-     ],
-     [
-      "htf:4h:trend",
-      "==",
-      1.0
-     ]
-    ],
-    "cooldown": 6,
-    "created": "2026-11-29T22:30Z",
-    "id": "RD5",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.2,
-    "name": "ATRTrendPull",
-    "origin": "ai:groq",
-    "stop": {
-     "k": 1.5,
-     "kind": "atr"
-    },
-    "tfs": [
-     "1h"
-    ],
-    "why": "Long on strong long‑term trend when volatility is low and volume is above average, reducing stop‑loss frequency"
-   },
-   "spec_id": "868dd236c1",
-   "status": "FAIL"
-  },
-  {
-   "fails": [
-    "pf_min",
-    "payoff",
-    "dd",
-    "streak",
-    "avg",
-    "t",
-    "gwin",
-    "gpf",
-    "gtrend"
-   ],
-   "score": 1.972612091202315,
-   "spec": {
-    "all": [
-     [
-      "low",
-      "<",
-      "ll:20"
-     ],
-     [
-      "close",
-      ">",
-      "ll:20"
-     ],
-     [
-      "lwick",
-      ">",
-      0.5
-     ],
-     [
-      "volr:20",
-      ">",
-      1.0
-     ],
-     [
-      "atrp:14",
-      ">",
-      0.25
-     ]
-    ],
-    "cooldown": 3,
-    "created": "2026-11-29T22:30Z",
-    "family": "sweep",
-    "id": "RD7",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.5,
-    "name": "Sweep #169",
-    "origin": "search",
-    "stop": {
-     "k": 2.5,
-     "kind": "atr"
-    },
-    "tfs": [
-     "4h"
-    ],
-    "why": "sweep idea (guided random search)"
-   },
-   "spec_id": "011048cb5e",
-   "status": "FAIL"
-  },
-  {
-   "fails": [
-    "pf_min",
-    "dd",
-    "streak",
-    "avg",
-    "t",
-    "stress",
-    "split",
-    "gwin",
-    "gpf"
-   ],
-   "score": 1.2013224818388468,
-   "spec": {
-    "all": [
-     [
-      "atrp:20",
-      "<",
-      2.0
-     ],
-     [
-      "close",
-      "x>",
-      "hh:20"
-     ],
-     [
-      "rsi:14",
-      ">",
-      55.0
-     ],
-     [
-      "htf:4h:trend",
-      "==",
-      1.0
-     ]
-    ],
-    "cooldown": 8,
-    "created": "2026-11-29T22:30Z",
-    "id": "RD2",
-    "max_stop_atr": 3.5,
-    "min_risk_pct": 0.25,
-    "name": "15m Vol Squeeze Breakout",
-    "origin": "ai:gemini",
-    "stop": {
-     "buf": 0.2,
-     "kind": "swing",
-     "n": 8
-    },
-    "tfs": [
-     "15m"
-    ],
-    "why": "Captures 15m range breakouts exiting low ATR compression with 4h trend filter."
-   },
-   "spec_id": "187c6cf834",
-   "status": "FAIL"
-  },
-  {
-   "fails": [
-    "pf_min",
-    "dd",
-    "streak",
-    "avg",
-    "t",
-    "stress",
-    "split",
-    "gwin",
-    "gpf"
-   ],
-   "score": 0.5046519687029765,
-   "spec": {
-    "all": [
-     [
-      "high",
-      ">",
-      "hh:20"
-     ],
-     [
-      "close",
-      ">",
-      "open"
-     ],
-     [
-      "volr:20",
-      ">",
-      1.5
-     ],
-     [
-      "rsi:14",
-      ">=",
-      40.0
-     ],
-     [
-      "rsi:14",
-      "<=",
-      70.0
-     ],
-     [
-      "htf:4h:trend",
-      "==",
-      1.0
-     ]
-    ],
-    "cooldown": 6,
-    "created": "2026-11-29T22:30Z",
-    "id": "RD8",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.2,
-    "name": "BreakoutSwing",
-    "origin": "ai:groq",
-    "stop": {
-     "k": 1.5,
-     "kind": "atr"
-    },
-    "tfs": [
-     "15m"
-    ],
-    "why": "Enter on genuine new‑high breakouts with volume confirmation and mid‑range RSI, aligned with 4‑hour trend"
-   },
-   "spec_id": "41fe8a72e9",
-   "status": "FAIL"
-  },
-  {
-   "fails": [
-    "pf_min",
-    "dd",
-    "streak",
-    "avg",
-    "t",
-    "stress",
-    "split",
-    "gwin",
-    "gpf"
-   ],
-   "score": 0.16588329710374383,
-   "spec": {
-    "all": [
-     [
-      "volr:20",
-      ">",
-      2.5
-     ],
-     [
-      "closepos",
-      ">",
-      0.7
-     ],
-     [
-      "body",
-      ">",
-      0.5
-     ],
-     [
-      "htf:1h:trend",
-      "==",
-      1.0
-     ],
-     [
-      "adx:14",
-      ">",
-      20.0
-     ]
-    ],
-    "cooldown": 6,
-    "created": "2026-11-29T22:30Z",
-    "family": "volspike",
-    "id": "RD11",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.2,
-    "name": "Volspike #739",
-    "origin": "search",
-    "stop": {
-     "k": 2.0,
-     "kind": "atr"
-    },
-    "tfs": [
-     "5m",
-     "15m"
-    ],
-    "why": "volspike idea (guided random search)"
-   },
-   "spec_id": "e44e9b33df",
-   "status": "FAIL"
-  },
-  {
-   "fails": [
-    "pf_min",
-    "payoff",
-    "dd",
-    "streak",
-    "avg",
-    "t",
-    "stress",
-    "split",
-    "gwin",
-    "gpf"
-   ],
-   "score": -0.6951798882334423,
-   "spec": {
-    "all": [
-     [
-      "htf:1h:trend",
-      "==",
-      1.0
-     ],
-     [
-      "engulf",
-      "==",
-      1.0
-     ],
-     [
-      "close",
-      ">",
-      "ema:20"
-     ],
-     [
-      "rsi:14",
-      ">",
-      48.0
-     ]
-    ],
-    "cooldown": 6,
-    "created": "2026-11-29T22:30Z",
-    "id": "RD12",
-    "max_stop_atr": 3.5,
-    "min_risk_pct": 0.2,
-    "name": "5m_Bullish_Engulf_HTF",
-    "origin": "ai:gemini",
-    "stop": {
-     "buf": 0.1,
-     "kind": "candle"
-    },
-    "tfs": [
-     "5m",
-     "15m"
-    ],
-    "why": "Capitalizes on sharp reversal engulfing candles on 5m/15m aligned with the 1h prevailing trend."
-   },
-   "spec_id": "3d82079bb1",
-   "status": "FAIL"
   }
  ],
- "crossed": 0,
- "cycle": 1,
+ "crossed": 4,
+ "cycle": 2,
  "discovery": {
   "evicted": [],
   "explore": false,
@@ -948,7 +1104,7 @@
   "t": 1.8,
   "win": 40.0
  },
- "generated": "2026-11-30 01:53 UTC",
+ "generated": "2026-11-30 06:02 UTC",
  "history": [
   {
    "family": "ribbon",
@@ -1141,11 +1297,132 @@
    "origin": "ai:gemini",
    "t": 6.131,
    "tf": "15m"
+  },
+  {
+   "family": null,
+   "n": 3627,
+   "name": "Ribbon #906 v2",
+   "origin": "ai-fix:groq",
+   "t": 10.516,
+   "tf": "15m"
+  },
+  {
+   "family": "ribbon",
+   "n": 3092,
+   "name": "Ribbon #530 · fix64",
+   "origin": "improve",
+   "t": 10.074,
+   "tf": "15m"
+  },
+  {
+   "family": "ribbon",
+   "n": 2310,
+   "name": "Ribbon #530 · v2",
+   "origin": "mutation",
+   "t": 9.89,
+   "tf": "15m"
+  },
+  {
+   "family": "ribbon",
+   "n": 2601,
+   "name": "Ribbon #530 · fix48",
+   "origin": "improve",
+   "t": 9.834,
+   "tf": "15m"
+  },
+  {
+   "family": null,
+   "n": 2429,
+   "name": "ATRTrendPull × Momentum #765",
+   "origin": "crossover",
+   "t": 9.433,
+   "tf": "1h"
+  },
+  {
+   "family": "ribbon",
+   "n": 2655,
+   "name": "Ribbon #530 · v9",
+   "origin": "mutation",
+   "t": 9.268,
+   "tf": "15m"
+  },
+  {
+   "family": "rsi2",
+   "n": 2775,
+   "name": "Rsi2 #862 · v6",
+   "origin": "mutation",
+   "t": 8.523,
+   "tf": "15m"
+  },
+  {
+   "family": "rsi2",
+   "n": 2469,
+   "name": "Rsi2 #862 · v7",
+   "origin": "mutation",
+   "t": 8.361,
+   "tf": "15m"
+  },
+  {
+   "family": "volspike",
+   "n": 976,
+   "name": "Volspike #636",
+   "origin": "search",
+   "t": 8.31,
+   "tf": "15m"
+  },
+  {
+   "family": null,
+   "n": 2176,
+   "name": "15m Squeeze Pullback",
+   "origin": "ai:groq",
+   "t": 7.792,
+   "tf": "15m"
+  },
+  {
+   "family": "momentum",
+   "n": 898,
+   "name": "Momentum #765 · fix3",
+   "origin": "improve",
+   "t": 7.519,
+   "tf": "1h"
+  },
+  {
+   "family": "ribbon",
+   "n": 3807,
+   "name": "Ribbon #530 × Ribbon #906",
+   "origin": "crossover",
+   "t": 7.429,
+   "tf": "15m"
   }
  ],
- "improved": 0,
- "move_stats": {},
- "prescreened": 33,
+ "improved": 12,
+ "move_stats": {
+  "add_filter": {
+   "good": 0,
+   "n": 1
+  },
+  "cooldown": {
+   "good": 0,
+   "n": 1
+  },
+  "crossover": {
+   "good": 0,
+   "n": 1
+  },
+  "tighten": {
+   "good": 0,
+   "n": 1
+  },
+  "tweak": {
+   "good": 0,
+   "n": 2
+  },
+  "wider_stop": {
+   "good": 0,
+   "n": 1
+  }
+ },
+ "prescreened": 35,
  "rejected": [
   {
    "avg_r": 0.05195722984926883,
@@ -2075,11 +2352,978 @@
    "t": -2.1951798882334423,
    "tf": "5m",
    "win": 43.89233954451346
+  },
+  {
+   "avg_r": 0.0830507706412342,
+   "best_ladder": "Q3",
+   "cycle": 2,
+   "dd_pct": 198.08,
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf"
+   ],
+   "family": null,
+   "iso": "2026-11-30T06:02Z",
+   "n": 1938,
+   "name": "Ribbon #906 v2",
+   "origin": "ai-fix:groq",
+   "pf": 1.1230757639146172,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "criteria: Win rate % 36.894 (need ≥ 40); Profit factor 1.123 (need ≥ 1.2); Max drawdown % 198.082 (need ≤ 7); Max losing streak 38 (need < 8)"
+   ],
+   "slot": "RD1",
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      22.0
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.3
+     ]
+    ],
+    "cooldown": 6,
+    "created": "2026-11-30T02:26Z",
+    "id": "RD1",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "name": "Ribbon #906 v2",
+    "origin": "ai-fix:groq",
+    "parent": "Ribbon #906",
+    "parent_name": "Ribbon #906",
+    "stop": {
+     "k": 2.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "5m",
+     "15m"
+    ],
+    "why": "Adds a minimum ATR filter to avoid tiny stops and switches to ATR stop for more realistic risk, reducing drawdown and streaks"
+   },
+   "spec_id": "ccd056e25a",
+   "streak": 38,
+   "t": 2.1277250668920775,
+   "tf": "5m",
+   "win": 36.893704850361196
+  },
+  {
+   "avg_r": 0.052488156854155074,
+   "best_ladder": "Q3",
+   "cycle": 2,
+   "dd_pct": 160.19,
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf"
+   ],
+   "family": "ribbon",
+   "iso": "2026-11-30T06:02Z",
+   "n": 4012,
+   "name": "Ribbon #530 · fix64",
+   "origin": "improve",
+   "pf": 1.0790484793138295,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "criteria: Win rate % 37.288 (need ≥ 40); Profit factor 1.079 (need ≥ 1.2); Max drawdown % 160.188 (need ≤ 7); Max losing streak 38 (need < 8)"
+   ],
+   "slot": "RD2",
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      22.0
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ]
+    ],
+    "cooldown": 12,
+    "created": "2026-11-30T02:26Z",
+    "family": "ribbon",
+    "id": "RD2",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "cooldown",
+    "name": "Ribbon #530 · fix64",
+    "origin": "improve",
+    "parent": "92c24fa98e",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "7cd7ab320f",
+   "streak": 38,
+   "t": 1.9964775407433442,
+   "tf": "15m",
+   "win": 37.28813559322034
+  },
+  {
+   "avg_r": 0.07657037546451526,
+   "best_ladder": "H3",
+   "cycle": 2,
+   "dd_pct": 136.02,
+   "fails": [
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf"
+   ],
+   "family": "ribbon",
+   "iso": "2026-11-30T06:02Z",
+   "n": 3359,
+   "name": "Ribbon #530 · v2",
+   "origin": "mutation",
+   "pf": 1.1305651974413253,
+   "reasons": [
+    "split/t",
+    "PF",
+    "criteria: Profit factor 1.131 (need ≥ 1.2); Max drawdown % 136.022 (need ≤ 7); Max losing streak 30 (need < 8)"
+   ],
+   "slot": "RD3",
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      28.6
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T02:26Z",
+    "family": "ribbon",
+    "id": "RD3",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "tweak",
+    "name": "Ribbon #530 · v2",
+    "origin": "mutation",
+    "parent": "92c24fa98e",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "3b8990d248",
+   "streak": 30,
+   "t": 3.1030884289563465,
+   "tf": "15m",
+   "win": 45.162250669842216
+  },
+  {
+   "avg_r": 0.006838417875696535,
+   "best_ladder": "H3",
+   "cycle": 2,
+   "dd_pct": 172.48,
+   "fails": [
+    "pf_min",
+    "dd",
+    "streak",
+    "avg",
+    "t",
+    "stress",
+    "split",
+    "gwin",
+    "gpf",
+    "gtrend"
+   ],
+   "family": null,
+   "iso": "2026-11-30T06:02Z",
+   "n": 5685,
+   "name": "ATRTrendPull × Momentum #765",
+   "origin": "crossover",
+   "pf": 1.011386514693658,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "cost"
+   ],
+   "slot": "RD4",
+   "spec": {
+    "all": [
+     [
+      "close",
+      ">",
+      "ema:200"
+     ],
+     [
+      "rsi:14",
+      ">",
+      50.0
+     ],
+     [
+      "rng",
+      ">",
+      1.2
+     ]
+    ],
+    "cooldown": 6,
+    "created": "2026-11-30T02:26Z",
+    "id": "RD4",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "move": "crossover",
+    "name": "ATRTrendPull × Momentum #765",
+    "origin": "crossover",
+    "parent": "868dd236c1",
+    "stop": {
+     "k": 1.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "Long on strong long‑term trend when volatility is low and volume is above average, reducing stop‑loss frequency"
+   },
+   "spec_id": "29e2692e8e",
+   "streak": 26,
+   "t": 0.3702169957753469,
+   "tf": "1h",
+   "win": 41.671064204045734
+  },
+  {
+   "avg_r": 0.0563697119612246,
+   "best_ladder": "Q3",
+   "cycle": 2,
+   "dd_pct": 234.51,
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf",
+    "gtrend"
+   ],
+   "family": "rsi2",
+   "iso": "2026-11-30T06:02Z",
+   "n": 5784,
+   "name": "Rsi2 #862 · v6",
+   "origin": "mutation",
+   "pf": 1.0849002610021723,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "criteria: Win rate % 37.414 (need ≥ 40); Profit factor 1.085 (need ≥ 1.2); Max drawdown % 234.509 (need ≤ 7); Max losing streak 37 (need < 8)"
+   ],
+   "slot": "RD5",
+   "spec": {
+    "all": [
+     [
+      "rsi:2",
+      "<",
+      19.5
+     ],
+     [
+      "close",
+      ">",
+      "sma:200"
+     ],
+     [
+      "close",
+      "<",
+      "ema:5"
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "volr:20",
+      ">",
+      1.2
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T02:26Z",
+    "family": "rsi2",
+    "id": "RD5",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "move": "tweak",
+    "name": "Rsi2 #862 · v6",
+    "origin": "mutation",
+    "parent": "cb957ee764",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "rsi2 idea (guided random search)"
+   },
+   "spec_id": "b259747b64",
+   "streak": 37,
+   "t": 2.566995830044589,
+   "tf": "15m",
+   "win": 37.41355463347165
+  },
+  {
+   "avg_r": 0.06068261124354273,
+   "best_ladder": "Q3",
+   "cycle": 2,
+   "dd_pct": 143.27,
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf",
+    "gtrend"
+   ],
+   "family": "momentum",
+   "iso": "2026-11-30T06:02Z",
+   "n": 2930,
+   "name": "Momentum #765 · fix3",
+   "origin": "improve",
+   "pf": 1.0911561554055023,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "criteria: Win rate % 34.983 (need ≥ 40); Profit factor 1.091 (need ≥ 1.2); Max drawdown % 143.271 (need ≤ 7); Max losing streak 42 (need < 8)"
+   ],
+   "slot": "RD6",
+   "spec": {
+    "all": [
+     [
+      "ret:5",
+      ">",
+      1.5
+     ],
+     [
+      "rng",
+      ">",
+      1.2
+     ],
+     [
+      "closepos",
+      ">",
+      0.75
+     ],
+     [
+      "volr:20",
+      ">",
+      1.2
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T02:26Z",
+    "family": "momentum",
+    "id": "RD6",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "move": "wider_stop",
+    "name": "Momentum #765 · fix3",
+    "origin": "improve",
+    "parent": "294d440cb7",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "momentum idea (guided random search)"
+   },
+   "spec_id": "13a90ba458",
+   "streak": 42,
+   "t": 1.9318575245260297,
+   "tf": "1h",
+   "win": 34.98293515358362
+  },
+  {
+   "avg_r": 0.1401514143778106,
+   "best_ladder": "H3",
+   "cycle": 2,
+   "dd_pct": 38.86,
+   "fails": [
+    "dd",
+    "streak",
+    "gwin",
+    "gpf"
+   ],
+   "family": "session",
+   "iso": "2026-11-30T06:02Z",
+   "n": 999,
+   "name": "Session #522",
+   "origin": "search",
+   "pf": 1.2505168844087289,
+   "reasons": [
+    "split/t",
+    "win",
+    "criteria: Max drawdown % 38.865 (need ≤ 7); Max losing streak 18 (need < 8)"
+   ],
+   "slot": "RD7",
+   "spec": {
+    "all": [
+     [
+      "hour",
+      ">=",
+      8.0
+     ],
+     [
+      "hour",
+      "<",
+      16.0
+     ],
+     [
+      "close",
+      ">",
+      "hh:10"
+     ],
+     [
+      "volr:20",
+      ">",
+      1.5
+     ],
+     [
+      "adx:14",
+      ">",
+      18.0
+     ],
+     [
+      "htf:1d:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 6,
+    "created": "2026-11-30T02:26Z",
+    "family": "session",
+    "id": "RD7",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "name": "Session #522",
+    "origin": "search",
+    "stop": {
+     "k": 1.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "4h"
+    ],
+    "why": "session idea (guided random search)"
+   },
+   "spec_id": "6f0908e09d",
+   "streak": 18,
+   "t": 3.0867897847420096,
+   "tf": "4h",
+   "win": 44.74474474474475
+  },
+  {
+   "avg_r": 0.05309535172463257,
+   "best_ladder": "Q3",
+   "cycle": 2,
+   "dd_pct": 180.6,
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf",
+    "gtrend"
+   ],
+   "family": "rsi2",
+   "iso": "2026-11-30T06:02Z",
+   "n": 4040,
+   "name": "Rsi2 #862 · v7",
+   "origin": "mutation",
+   "pf": 1.0807045989686872,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "criteria: Win rate % 37.847 (need ≥ 40); Profit factor 1.081 (need ≥ 1.2); Max drawdown % 180.602 (need ≤ 7); Max losing streak 40 (need < 8)"
+   ],
+   "slot": "RD8",
+   "spec": {
+    "all": [
+     [
+      "rsi:2",
+      "<",
+      15.0
+     ],
+     [
+      "close",
+      ">",
+      "sma:200"
+     ],
+     [
+      "close",
+      "<",
+      "ema:5"
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "volr:20",
+      ">",
+      1.2
+     ],
+     [
+      "body",
+      ">",
+      0.4
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T02:26Z",
+    "family": "rsi2",
+    "id": "RD8",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "move": "add_filter",
+    "name": "Rsi2 #862 · v7",
+    "origin": "mutation",
+    "parent": "cb957ee764",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "rsi2 idea (guided random search)"
+   },
+   "spec_id": "9744de2a3e",
+   "streak": 40,
+   "t": 2.054754968072792,
+   "tf": "15m",
+   "win": 37.84653465346535
+  },
+  {
+   "avg_r": 0.01373144651880253,
+   "best_ladder": "H3",
+   "cycle": 2,
+   "dd_pct": 156.6,
+   "fails": [
+    "pf_min",
+    "dd",
+    "streak",
+    "avg",
+    "t",
+    "stress",
+    "gwin",
+    "gpf"
+   ],
+   "family": "volspike",
+   "iso": "2026-11-30T06:02Z",
+   "n": 2930,
+   "name": "Volspike #636",
+   "origin": "search",
+   "pf": 1.0228409949982482,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "cost"
+   ],
+   "slot": "RD9",
+   "spec": {
+    "all": [
+     [
+      "volr:20",
+      ">",
+      2.5
+     ],
+     [
+      "closepos",
+      ">",
+      0.7
+     ],
+     [
+      "body",
+      ">",
+      0.5
+     ],
+     [
+      "htf:1h:trend",
+      "==",
+      1.0
+     ],
+     [
+      "htf:1d:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 12,
+    "created": "2026-11-30T02:26Z",
+    "family": "volspike",
+    "id": "RD9",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Volspike #636",
+    "origin": "search",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m",
+     "1h"
+    ],
+    "why": "volspike idea (guided random search)"
+   },
+   "spec_id": "34c8e708d9",
+   "streak": 26,
+   "t": 0.5337981930785576,
+   "tf": "15m",
+   "win": 44.129692832764505
+  },
+  {
+   "avg_r": 0.056117418514943354,
+   "best_ladder": "Q3",
+   "cycle": 2,
+   "dd_pct": 112.73,
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "t",
+    "gwin",
+    "gpf"
+   ],
+   "family": null,
+   "iso": "2026-11-30T06:02Z",
+   "n": 2144,
+   "name": "15m Squeeze Pullback",
+   "origin": "ai:groq",
+   "pf": 1.0834178573577513,
+   "reasons": [
+    "split/t",
+    "PF",
+    "criteria: Win rate % 37.36 (need ≥ 40); Profit factor 1.083 (need ≥ 1.2); Max drawdown % 112.728 (need ≤ 7); Max losing streak 25 (need < 8); |t| strength 1.521 (need ≥ 1.8)"
+   ],
+   "slot": "RD10",
+   "spec": {
+    "all": [
+     [
+      "atrp:20",
+      "<",
+      1.5
+     ],
+     [
+      "close",
+      "x>",
+      "ema:20"
+     ],
+     [
+      "rsi:14",
+      ">",
+      45.0
+     ],
+     [
+      "rsi:14",
+      "<",
+      55.0
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ],
+     [
+      "volr:14",
+      ">",
+      1.2
+     ]
+    ],
+    "cooldown": 8,
+    "created": "2026-11-30T02:26Z",
+    "id": "RD10",
+    "max_stop_atr": 3.0,
+    "min_risk_pct": 0.25,
+    "name": "15m Squeeze Pullback",
+    "origin": "ai:groq",
+    "stop": {
+     "buf": 0.15,
+     "kind": "swing",
+     "n": 10
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "Captures breakout from low volatility squeeze; EMA pull‑back and tight RSI range filter false spikes"
+   },
+   "spec_id": "3198ed4dfb",
+   "streak": 25,
+   "t": 1.5211438777566344,
+   "tf": "15m",
+   "win": 37.36007462686567
+  },
+  {
+   "avg_r": 0.12393401864114084,
+   "best_ladder": "Q3",
+   "cycle": 2,
+   "dd_pct": 73.12,
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf"
+   ],
+   "family": null,
+   "iso": "2026-11-30T06:02Z",
+   "n": 1861,
+   "name": "1h Consolidation Breakout · fix68",
+   "origin": "improve",
+   "pf": 1.185794783972286,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "criteria: Win rate % 35.733 (need ≥ 40); Profit factor 1.186 (need ≥ 1.2); Max drawdown % 73.124 (need ≤ 7); Max losing streak 22 (need < 8)"
+   ],
+   "slot": "RD11",
+   "spec": {
+    "all": [
+     [
+      "atrp:14",
+      "<",
+      1.75
+     ],
+     [
+      "close",
+      "x>",
+      "hh:24"
+     ],
+     [
+      "volr:14",
+      ">",
+      1.5
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 12,
+    "created": "2026-11-30T02:26Z",
+    "id": "RD11",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "tighten",
+    "name": "1h Consolidation Breakout · fix68",
+    "origin": "improve",
+    "parent": "b111d05bdf",
+    "stop": {
+     "k": 1.8,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+   },
+   "spec_id": "4ecf765f53",
+   "streak": 22,
+   "t": 2.984450321469041,
+   "tf": "1h",
+   "win": 35.73347662547018
+  },
+  {
+   "avg_r": -0.003073048235234821,
+   "best_ladder": "H1",
+   "cycle": 2,
+   "dd_pct": 226.03,
+   "fails": [
+    "pf_min",
+    "dd",
+    "streak",
+    "avg",
+    "t",
+    "stress",
+    "split",
+    "gwin",
+    "gpf"
+   ],
+   "family": null,
+   "iso": "2026-11-30T06:02Z",
+   "n": 6827,
+   "name": "ATRTrendPull v2",
+   "origin": "ai-fix:groq",
+   "pf": 0.9949127820372985,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "cost"
+   ],
+   "slot": "RD12",
+   "spec": {
+    "all": [
+     [
+      "close",
+      ">",
+      "ema:200"
+     ],
+     [
+      "rsi:14",
+      ">",
+      50.0
+     ],
+     [
+      "atrp:14",
+      "<",
+      2.0
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.2
+     ],
+     [
+      "volr:14",
+      ">",
+      1.2
+     ],
+     [
+      "rng",
+      ">",
+      1.0
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 6,
+    "created": "2026-11-30T02:26Z",
+    "id": "RD12",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "name": "ATRTrendPull v2",
+    "origin": "ai-fix:groq",
+    "parent": "ATRTrendPull",
+    "parent_name": "ATRTrendPull",
+    "stop": {
+     "k": 2.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "Filters out ultra‑low range bars and adds a lower ATR bound, while a larger ATR stop curbs fee‑eaten exits, improving PF and drawdown"
+   },
+   "spec_id": "b112d08988",
+   "streak": 33,
+   "t": -0.18825985318134958,
+   "tf": "1h",
+   "win": 42.81529222205947
   }
  ],
  "rejected_now": [
   {
-   "avg_r": 0.05195722984926883,
+   "avg_r": 0.0830507706412342,
    "fails": [
     "win",
     "pf_min",
@@ -2088,122 +3332,118 @@
     "gwin",
     "gpf"
    ],
-   "n": 4058,
-   "name": "Ribbon #530",
+   "n": 1938,
+   "name": "Ribbon #906 v2",
    "reasons": [
     "split/t",
     "PF",
     "win",
-    "criteria: Win rate % 37.383 (need ≥ 40); Profit factor 1.078 (need ≥ 1.2); Max drawdown % 159.74 (need ≤ 7); Max losing streak 40 (need < 8)"
+    "criteria: Win rate % 36.894 (need ≥ 40); Profit factor 1.123 (need ≥ 1.2); Max drawdown % 198.082 (need ≤ 7); Max losing streak 38 (need < 8)"
    ],
    "slot": "RD1",
-   "t": 1.992164188697396,
-   "tf": "15m",
-   "win": 37.3829472646624
+   "t": 2.1277250668920775,
+   "tf": "5m",
+   "win": 36.893704850361196
   },
   {
-   "avg_r": -0.013206165533074922,
+   "avg_r": 0.052488156854155074,
    "fails": [
+    "win",
     "pf_min",
     "dd",
     "streak",
-    "avg",
-    "t",
-    "stress",
-    "split",
     "gwin",
     "gpf"
    ],
-   "n": 3335,
-   "name": "15m Vol Squeeze Breakout",
+   "n": 4012,
+   "name": "Ribbon #530 · fix64",
    "reasons": [
     "split/t",
     "PF",
     "win",
-    "cost"
+    "criteria: Win rate % 37.288 (need ≥ 40); Profit factor 1.079 (need ≥ 1.2); Max drawdown % 160.188 (need ≤ 7); Max losing streak 38 (need < 8)"
    ],
    "slot": "RD2",
-   "t": -0.5486775181611531,
+   "t": 1.9964775407433442,
    "tf": "15m",
-   "win": 43.05847076461769
+   "win": 37.28813559322034
   },
   {
-   "avg_r": 0.05209213678196731,
+   "avg_r": 0.07657037546451526,
    "fails": [
-    "win",
     "pf_min",
     "dd",
     "streak",
     "gwin",
-    "gpf",
-    "gtrend"
+    "gpf"
    ],
-   "n": 4358,
-   "name": "Rsi2 #862",
+   "n": 3359,
+   "name": "Ribbon #530 · v2",
    "reasons": [
     "split/t",
     "PF",
-    "win",
-    "criteria: Win rate % 37.77 (need ≥ 40); Profit factor 1.079 (need ≥ 1.2); Max drawdown % 169.161 (need ≤ 7); Max losing streak 36 (need < 8)"
+    "criteria: Profit factor 1.131 (need ≥ 1.2); Max drawdown % 136.022 (need ≤ 7); Max losing streak 30 (need < 8)"
    ],
    "slot": "RD3",
-   "t": 2.090504892632778,
+   "t": 3.1030884289563465,
    "tf": "15m",
-   "win": 37.7696190913263
+   "win": 45.162250669842216
   },
   {
-   "avg_r": 0.0577462685868285,
+   "avg_r": 0.006838417875696535,
    "fails": [
-    "win",
     "pf_min",
     "dd",
     "streak",
+    "avg",
     "t",
+    "stress",
+    "split",
     "gwin",
     "gpf",
     "gtrend"
    ],
-   "n": 2649,
-   "name": "Momentum #765",
+   "n": 5685,
+   "name": "ATRTrendPull × Momentum #765",
    "reasons": [
     "split/t",
     "PF",
     "win",
-    "criteria: Win rate % 35.296 (need ≥ 40); Profit factor 1.085 (need ≥ 1.2); Max drawdown % 134.386 (need ≤ 7); Max losing streak 45 (need < 8); |t| strength 1.735 (need ≥ 1.8)"
+    "cost"
    ],
    "slot": "RD4",
-   "t": 1.735234617888803,
-   "tf": "15m",
-   "win": 35.29633824084561
+   "t": 0.3702169957753469,
+   "tf": "1h",
+   "win": 41.671064204045734
   },
   {
-   "avg_r": 0.020385729554986697,
+   "avg_r": 0.0563697119612246,
    "fails": [
+    "win",
     "pf_min",
     "dd",
     "streak",
-    "avg",
-    "t",
-    "split",
     "gwin",
-    "gpf"
+    "gpf",
+    "gtrend"
    ],
-   "n": 4692,
-   "name": "ATRTrendPull",
+   "n": 5784,
+   "name": "Rsi2 #862 · v6",
    "reasons": [
     "split/t",
     "PF",
     "win",
-    "criteria: Profit factor 1.034 (need ≥ 1.2); Max drawdown % 145.18 (need ≤ 7); Max losing streak 26 (need < 8); Net R / trade 0.02 (need ≥ 0.05); |t| strength 0.987 (need ≥ 1.8); Worst half (train/test) -0.014 (need > 0)"
+    "criteria: Win rate % 37.414 (need ≥ 40); Profit factor 1.085 (need ≥ 1.2); Max drawdown % 234.509 (need ≤ 7); Max losing streak 37 (need < 8)"
    ],
    "slot": "RD5",
-   "t": 0.9868807936220846,
-   "tf": "1h",
-   "win": 41.77323103154305
+   "t": 2.566995830044589,
+   "tf": "15m",
+   "win": 37.41355463347165
   },
   {
-   "avg_r": 0.053276977562042756,
+   "avg_r": 0.06068261124354273,
    "fails": [
+    "win",
     "pf_min",
     "dd",
     "streak",
@@ -2211,114 +3451,65 @@
     "gpf",
     "gtrend"
    ],
-   "n": 3057,
-   "name": "Momentum #765",
+   "n": 2930,
+   "name": "Momentum #765 · fix3",
    "reasons": [
     "split/t",
     "PF",
-    "criteria: Profit factor 1.089 (need ≥ 1.2); Max drawdown % 125.327 (need ≤ 7); Max losing streak 26 (need < 8)"
+    "win",
+    "criteria: Win rate % 34.983 (need ≥ 40); Profit factor 1.091 (need ≥ 1.2); Max drawdown % 143.271 (need ≤ 7); Max losing streak 42 (need < 8)"
    ],
    "slot": "RD6",
-   "t": 2.0435386551096597,
+   "t": 1.9318575245260297,
    "tf": "1h",
-   "win": 41.903827281648674
+   "win": 34.98293515358362
   },
   {
-   "avg_r": 0.013844133548895476,
+   "avg_r": 0.1401514143778106,
    "fails": [
-    "pf_min",
-    "payoff",
     "dd",
     "streak",
-    "avg",
-    "t",
+    "gwin",
+    "gpf"
+   ],
+   "n": 999,
+   "name": "Session #522",
+   "reasons": [
+    "split/t",
+    "win",
+    "criteria: Max drawdown % 38.865 (need ≤ 7); Max losing streak 18 (need < 8)"
+   ],
+   "slot": "RD7",
+   "t": 3.0867897847420096,
+   "tf": "4h",
+   "win": 44.74474474474475
+  },
+  {
+   "avg_r": 0.05309535172463257,
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
     "gwin",
     "gpf",
     "gtrend"
    ],
-   "n": 1746,
-   "name": "Sweep #169",
+   "n": 4040,
+   "name": "Rsi2 #862 · v7",
    "reasons": [
     "split/t",
     "PF",
     "win",
-    "criteria: Profit factor 1.028 (need ≥ 1.2); Avg win / avg loss 0.995 (need ≥ 1.1); Max drawdown % 45.177 (need ≤ 7); Max losing streak 22 (need < 8); Net R / trade 0.014 (need ≥ 0.05); |t| strength 0.473 (need ≥ 1.8)"
-   ],
-   "slot": "RD7",
-   "t": 0.472612091202315,
-   "tf": "4h",
-   "win": 50.801832760595644
-  },
-  {
-   "avg_r": -0.02687303589307834,
-   "fails": [
-    "pf_min",
-    "dd",
-    "streak",
-    "avg",
-    "t",
-    "stress",
-    "split",
-    "gwin",
-    "gpf"
-   ],
-   "n": 4026,
-   "name": "BreakoutSwing",
-   "reasons": [
-    "split/t",
-    "PF",
-    "win",
-    "cost"
+    "criteria: Win rate % 37.847 (need ≥ 40); Profit factor 1.081 (need ≥ 1.2); Max drawdown % 180.602 (need ≤ 7); Max losing streak 40 (need < 8)"
    ],
    "slot": "RD8",
-   "t": -1.2453480312970235,
+   "t": 2.054754968072792,
    "tf": "15m",
-   "win": 42.87133631395926
+   "win": 37.84653465346535
   },
   {
-   "avg_r": 0.17578593719961688,
-   "fails": [
-    "dd",
-    "streak",
-    "gwin",
-    "gpf"
-   ],
-   "n": 950,
-   "name": "Ribbon #906",
-   "reasons": [
-    "split/t",
-    "criteria: Max drawdown % 68.239 (need ≤ 7); Max losing streak 23 (need < 8)"
-   ],
-   "slot": "RD9",
-   "t": 3.1507837164904866,
-   "tf": "5m",
-   "win": 40.526315789473685
-  },
-  {
-   "avg_r": 0.09329917715309431,
-   "fails": [
-    "win",
-    "pf_min",
-    "dd",
-    "streak",
-    "gwin",
-    "gpf"
-   ],
-   "n": 2063,
-   "name": "1h Consolidation Breakout",
-   "reasons": [
-    "split/t",
-    "PF",
-    "win",
-    "criteria: Win rate % 35.143 (need ≥ 40); Profit factor 1.139 (need ≥ 1.2); Max drawdown % 73.428 (need ≤ 7); Max losing streak 26 (need < 8)"
-   ],
-   "slot": "RD10",
-   "t": 2.4004993373644763,
-   "tf": "1h",
-   "win": 35.14299563742123
-  },
-  {
-   "avg_r": -0.08607511742588017,
+   "avg_r": 0.01373144651880253,
    "fails": [
     "pf_min",
     "dd",
@@ -2326,28 +3517,72 @@
     "avg",
     "t",
     "stress",
-    "split",
     "gwin",
     "gpf"
    ],
-   "n": 656,
-   "name": "Volspike #739",
+   "n": 2930,
+   "name": "Volspike #636",
    "reasons": [
     "split/t",
     "PF",
     "win",
     "cost"
    ],
-   "slot": "RD11",
-   "t": -1.5841167028962562,
-   "tf": "5m",
-   "win": 43.59756097560975
+   "slot": "RD9",
+   "t": 0.5337981930785576,
+   "tf": "15m",
+   "win": 44.129692832764505
   },
   {
-   "avg_r": -0.13928153460484438,
+   "avg_r": 0.056117418514943354,
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "t",
+    "gwin",
+    "gpf"
+   ],
+   "n": 2144,
+   "name": "15m Squeeze Pullback",
+   "reasons": [
+    "split/t",
+    "PF",
+    "criteria: Win rate % 37.36 (need ≥ 40); Profit factor 1.083 (need ≥ 1.2); Max drawdown % 112.728 (need ≤ 7); Max losing streak 25 (need < 8); |t| strength 1.521 (need ≥ 1.8)"
+   ],
+   "slot": "RD10",
+   "t": 1.5211438777566344,
+   "tf": "15m",
+   "win": 37.36007462686567
+  },
+  {
+   "avg_r": 0.12393401864114084,
+   "fails": [
+    "win",
+    "pf_min",
+    "dd",
+    "streak",
+    "gwin",
+    "gpf"
+   ],
+   "n": 1861,
+   "name": "1h Consolidation Breakout · fix68",
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "criteria: Win rate % 35.733 (need ≥ 40); Profit factor 1.186 (need ≥ 1.2); Max drawdown % 73.124 (need ≤ 7); Max losing streak 22 (need < 8)"
+   ],
+   "slot": "RD11",
+   "t": 2.984450321469041,
+   "tf": "1h",
+   "win": 35.73347662547018
+  },
+  {
+   "avg_r": -0.003073048235234821,
    "fails": [
     "pf_min",
-    "payoff",
     "dd",
     "streak",
     "avg",
@@ -2357,73 +3592,73 @@
     "gwin",
     "gpf"
    ],
-   "n": 483,
-   "name": "5m_Bullish_Engulf_HTF",
+   "n": 6827,
+   "name": "ATRTrendPull v2",
    "reasons": [
     "split/t",
     "PF",
-    "cost",
-    "criteria: Profit factor 0.801 (need ≥ 1.2); Avg win / avg loss 1.024 (need ≥ 1.1); Max drawdown % 85.17 (need ≤ 7); Max losing streak 9 (need < 8); Net R / trade -0.139 (need ≥ 0.05); |t| strength -2.195 (need ≥ 1.8); Net R at 1.5× costs -0.262 (need > 0); Worst half (train/test) -0.249 (need > 0)"
+    "win",
+    "cost"
    ],
    "slot": "RD12",
-   "t": -2.1951798882334423,
-   "tf": "5m",
-   "win": 43.89233954451346
+   "t": -0.18825985318134958,
+   "tf": "1h",
+   "win": 42.81529222205947
   }
  ],
- "rejected_total": 12,
+ "rejected_total": 24,
  "repaired": 0,
  "slots": {
   "RD1": {
-   "freed": "Ribbon #530",
+   "freed": "Ribbon #906 v2",
    "status": "EMPTY"
   },
   "RD10": {
-   "freed": "1h Consolidation Breakout",
+   "freed": "15m Squeeze Pullback",
    "status": "EMPTY"
   },
   "RD11": {
-   "freed": "Volspike #739",
+   "freed": "1h Consolidation Breakout · fix68",
    "status": "EMPTY"
   },
   "RD12": {
-   "freed": "5m_Bullish_Engulf_HTF",
+   "freed": "ATRTrendPull v2",
    "status": "EMPTY"
   },
   "RD2": {
-   "freed": "15m Vol Squeeze Breakout",
+   "freed": "Ribbon #530 · fix64",
    "status": "EMPTY"
   },
   "RD3": {
-   "freed": "Rsi2 #862",
+   "freed": "Ribbon #530 · v2",
    "status": "EMPTY"
   },
   "RD4": {
-   "freed": "Momentum #765",
+   "freed": "ATRTrendPull × Momentum #765",
    "status": "EMPTY"
   },
   "RD5": {
-   "freed": "ATRTrendPull",
+   "freed": "Rsi2 #862 · v6",
    "status": "EMPTY"
   },
   "RD6": {
-   "freed": "Momentum #765",
+   "freed": "Momentum #765 · fix3",
    "status": "EMPTY"
   },
   "RD7": {
-   "freed": "Sweep #169",
+   "freed": "Session #522",
    "status": "EMPTY"
   },
   "RD8": {
-   "freed": "BreakoutSwing",
+   "freed": "Rsi2 #862 · v7",
    "status": "EMPTY"
   },
   "RD9": {
-   "freed": "Ribbon #906",
+   "freed": "Volspike #636",
    "status": "EMPTY"
   }
  },
- "stagnant": 1,
+ "stagnant": 2,
  "tested": 40,
- "ts": 1796003623.1216764
+ "ts": 1796018568.1461663
 }
