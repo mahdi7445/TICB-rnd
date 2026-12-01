@@ -14,76 +14,76 @@
  },
  "slots": {
   "RD1": {
-   "cycle": 3,
-   "name": null,
-   "spec_id": null,
-   "status": "EMPTY"
+   "cycle": 4,
+   "name": "Ribbon #530 · v7",
+   "spec_id": "8aff081aaa",
+   "status": "CAND"
   },
   "RD10": {
-   "cycle": 3,
-   "name": null,
-   "spec_id": null,
-   "status": "EMPTY"
+   "cycle": 4,
+   "name": "1h Consolidation Breakout × Ribbon #530 · fix24",
+   "spec_id": "4e1d27b1e0",
+   "status": "CAND"
   },
   "RD11": {
-   "cycle": 3,
+   "cycle": 4,
    "name": null,
    "spec_id": null,
    "status": "EMPTY"
   },
   "RD12": {
-   "cycle": 3,
+   "cycle": 4,
    "name": null,
    "spec_id": null,
    "status": "EMPTY"
   },
   "RD2": {
-   "cycle": 3,
-   "name": null,
-   "spec_id": null,
-   "status": "EMPTY"
+   "cycle": 4,
+   "name": "Ribbon #530 · v3",
+   "spec_id": "d6be1b7785",
+   "status": "PASS"
   },
   "RD3": {
-   "cycle": 3,
+   "cycle": 4,
    "name": null,
    "spec_id": null,
    "status": "EMPTY"
   },
   "RD4": {
-   "cycle": 3,
+   "cycle": 4,
    "name": "1h Consolidation Breakout × Ribbon #530",
    "spec_id": "e727a57102",
    "status": "CAND"
   },
   "RD5": {
-   "cycle": 3,
+   "cycle": 4,
    "name": "Ribbon #530 · v4",
    "spec_id": "5945029ac8",
    "status": "CAND"
   },
   "RD6": {
-   "cycle": 3,
+   "cycle": 4,
    "name": "1h Consolidation Breakout · v4",
    "spec_id": "ffda226625",
    "status": "CAND"
   },
   "RD7": {
-   "cycle": 3,
+   "cycle": 4,
    "name": "Session #522 · fix72",
    "spec_id": "56c8733644",
    "status": "CAND"
   },
   "RD8": {
-   "cycle": 3,
+   "cycle": 4,
    "name": "Ribbon #906 fix",
    "spec_id": "91cffdf1be",
    "status": "CAND"
   },
   "RD9": {
-   "cycle": 3,
-   "name": null,
-   "spec_id": null,
-   "status": "EMPTY"
+   "cycle": 4,
+   "name": "1h Consolidation Breakout × Ribbon #530 · fix34",
+   "spec_id": "da5bf10a1b",
+   "status": "CAND"
   }
  }
 }
