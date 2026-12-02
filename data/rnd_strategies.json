@@ -1,65 +1,7 @@
 {
- "cycle": 6,
- "set": "2026-12-02T05:08Z",
+ "cycle": 7,
+ "set": "2026-12-02T13:08Z",
  "slots": {
-  "RD1": {
-   "cycle0": 4,
-   "prescreen": {
-    "avg": 0.3386,
-    "n": 2394,
-    "t": 10.056,
-    "tf": "15m"
-   },
-   "set": "2026-11-30T20:22Z",
-   "spec": {
-    "all": [
-     [
-      "ema:21",
-      ">",
-      "ema:50"
-     ],
-     [
-      "low",
-      "<",
-      "ema:21"
-     ],
-     [
-      "close",
-      ">",
-      "ema:21"
-     ],
-     [
-      "adx:14",
-      ">",
-      28.6
-     ],
-     [
-      "atrp:14",
-      ">",
-      0.25
-     ]
-    ],
-    "cooldown": 3,
-    "created": "2026-11-30T20:22Z",
-    "family": "ribbon",
-    "id": "RD1",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.3,
-    "move": "drop",
-    "name": "Ribbon #530 · v7",
-    "origin": "mutation",
-    "parent": "3b8990d248",
-    "stop": {
-     "k": 2.5,
-     "kind": "atr"
-    },
-    "tfs": [
-     "15m"
-    ],
-    "why": "ribbon idea (guided random search)"
-   },
-   "spec_id": "8aff081aaa"
-  },
   "RD10": {
    "cycle0": 4,
    "prescreen": {
