@@ -1,6 +1,6 @@
 {
- "cycle": 9,
- "set": "2026-12-03T05:39Z",
+ "cycle": 10,
+ "set": "2026-12-03T16:17Z",
  "slots": {
   "RD1": {
    "cycle0": 9,
@@ -295,69 +295,6 @@
    },
    "spec_id": "d6be1b7785"
   },
-  "RD3": {
-   "cycle0": 5,
-   "prescreen": {
-    "avg": 0.3602,
-    "n": 2356,
-    "t": 10.564,
-    "tf": "15m"
-   },
-   "set": "2026-12-01T07:35Z",
-   "spec": {
-    "all": [
-     [
-      "ema:21",
-      ">",
-      "ema:50"
-     ],
-     [
-      "low",
-      "<",
-      "ema:21"
-     ],
-     [
-      "close",
-      ">",
-      "ema:21"
-     ],
-     [
-      "adx:14",
-      ">",
-      28.6
-     ],
-     [
-      "atrp:14",
-      ">",
-      0.25
-     ],
-     [
-      "atrp:14",
-      "<",
-      1.5
-     ]
-    ],
-    "cooldown": 3,
-    "created": "2026-12-01T07:35Z",
-    "family": "ribbon",
-    "id": "RD3",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.3,
-    "move": "regime",
-    "name": "Ribbon #530 · fix37",
-    "origin": "improve",
-    "parent": "8aff081aaa",
-    "stop": {
-     "k": 2.5,
-     "kind": "atr"
-    },
-    "tfs": [
-     "15m"
-    ],
-    "why": "ribbon idea (guided random search)"
-   },
-   "spec_id": "2d44cde2b9"
-  },
   "RD4": {
    "cycle0": 3,
    "prescreen": {
@@ -587,64 +524,6 @@
     "why": "session idea (guided random search)"
    },
    "spec_id": "56c8733644"
-  },
-  "RD8": {
-   "cycle0": 8,
-   "prescreen": {
-    "avg": 0.4013,
-    "n": 1985,
-    "t": 10.8,
-    "tf": "15m"
-   },
-   "set": "2026-12-02T17:08Z",
-   "spec": {
-    "all": [
-     [
-      "ema:21",
-      ">",
-      "ema:50"
-     ],
-     [
-      "close",
-      ">",
-      "ema:21"
-     ],
-     [
-      "low",
-      "<",
-      "ema:21"
-     ],
-     [
-      "adx:14",
-      ">",
-      28.6
-     ],
-     [
-      "rng",
-      ">",
-      0.8
-     ]
-    ],
-    "cooldown": 3,
-    "created": "2026-12-02T17:08Z",
-    "family": "ribbon",
-    "id": "RD8",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.3,
-    "move": "add_filter",
-    "name": "Ribbon #530 × Ribbon #530 · fix52",
-    "origin": "improve",
-    "parent": "260158c3cf",
-    "stop": {
-     "k": 3.0,
-     "kind": "atr"
-    },
-    "tfs": [
-     "15m"
-    ],
-    "why": "ribbon idea (guided random search)"
-   },
-   "spec_id": "823390b99e"
   },
   "RD9": {
    "cycle0": 4,
