@@ -9,6 +9,7 @@
   }
  ],
  "settings": {
+  "ai_calls_day": 6,
   "g_on": false,
   "goal_on": false
  },
