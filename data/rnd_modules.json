@@ -23,7 +23,7 @@
   "t": 1.8,
   "win": 40.0
  },
- "generated": "2026-12-07 19:58 UTC",
+ "generated": "2026-12-08 09:14 UTC",
  "modules": {
   "BZ15": {
    "avg_r": null,
@@ -44,7 +44,7 @@
    "win": null
   },
   "BZ1H": {
-   "avg_r": 0.1304645384913508,
+   "avg_r": 0.13279666478953228,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -52,17 +52,17 @@
     "win"
    ],
    "gate": null,
-   "n": 500,
-   "pf": 1.2037757375550822,
+   "n": 499,
+   "pf": 1.207673828654548,
    "status": "FAIL",
    "streak": null,
-   "t": 1.8895703896984635,
+   "t": 1.920592872692323,
    "test_r": 0.22917909891923105,
    "tf": "1h",
    "title": "BOS + volume + origin-zone retest (1h)",
-   "train_r": 0.06465483153943063,
+   "train_r": 0.06832680918438257,
    "verdict": "FAIL",
-   "win": 39.800000000000004
+   "win": 39.879759519038075
   },
   "BZ1M": {
    "avg_r": null,
@@ -121,7 +121,7 @@
    "win": null
   },
   "CNDL@15m": {
-   "avg_r": 0.012195317895859847,
+   "avg_r": 0.01249092183829351,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -131,20 +131,20 @@
     "cost"
    ],
    "gate": null,
-   "n": 4289,
-   "pf": 1.01778692505972,
+   "n": 4288,
+   "pf": 1.0182199730638406,
    "status": "FAIL",
    "streak": null,
-   "t": 0.4770996309169255,
-   "test_r": 0.028210467062797784,
+   "t": 0.488548782486921,
+   "test_r": 0.028329374401997464,
    "tf": "15m",
    "title": "Candle Signal (hammer/star + SMA7 + stop order)",
-   "train_r": 0.0015144022446878858,
+   "train_r": 0.001923742756133341,
    "verdict": "FAIL",
-   "win": 35.159710888318955
+   "win": 35.167910447761194
   },
   "CNDL@1h": {
-   "avg_r": 0.06063358567515256,
+   "avg_r": 0.06071791006423408,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -152,38 +152,39 @@
     "PF"
    ],
    "gate": null,
-   "n": 1472,
-   "pf": 1.1034224212181676,
+   "n": 1473,
+   "pf": 1.1036365981910532,
    "status": "FAIL",
    "streak": null,
-   "t": 1.678158398473738,
-   "test_r": 0.08439499019476263,
+   "t": 1.6816297681086148,
+   "test_r": 0.08456571012429029,
    "tf": "1h",
    "title": "Candle Signal (hammer/star + SMA7 + stop order)",
-   "train_r": 0.04478367937611483,
+   "train_r": 0.04478336642274692,
    "verdict": "FAIL",
-   "win": 43.07065217391305
+   "win": 43.10930074677529
   },
   "CNDL@1m": {
-   "avg_r": 0.139019893609901,
+   "avg_r": 0.10984014381925448,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
     "split/t",
-    "PF"
+    "PF",
+    "cost"
    ],
    "gate": null,
-   "n": 159,
-   "pf": 1.1984703713327256,
+   "n": 90,
+   "pf": 1.1738327558301274,
    "status": "FAIL",
    "streak": null,
-   "t": 0.9198375298236316,
-   "test_r": 0.4678623668098629,
+   "t": 0.6642672387224596,
+   "test_r": 0.5097857701460033,
    "tf": "1m",
    "title": "Candle Signal (hammer/star + SMA7 + stop order)",
-   "train_r": -0.08251608833533648,
+   "train_r": -0.15679027373191146,
    "verdict": "FAIL",
-   "win": 44.0251572327044
+   "win": 47.77777777777778
   },
   "CNDL@4h": {
    "avg_r": 0.22350279375954255,
@@ -206,7 +207,7 @@
    "win": 60.50420168067227
   },
   "CNDL@5m": {
-   "avg_r": 0.08181517130633222,
+   "avg_r": 0.08033733879401699,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -216,11 +217,11 @@
    ],
    "gate": null,
    "n": 133,
-   "pf": 1.1076547767490956,
+   "pf": 1.1057102018414644,
    "status": "FAIL",
    "streak": null,
-   "t": 0.5096621109743681,
-   "test_r": 0.1700121123965023,
+   "t": 0.5010831788436093,
+   "test_r": 0.16637226565320742,
    "tf": "5m",
    "title": "Candle Signal (hammer/star + SMA7 + stop order)",
    "train_r": 0.02152865461178562,
@@ -246,7 +247,7 @@
    "win": null
   },
   "FBR": {
-   "avg_r": -0.13996788412361894,
+   "avg_r": -0.13935136658428793,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -255,17 +256,17 @@
     "cost"
    ],
    "gate": null,
-   "n": 278,
-   "pf": 0.7697553860506302,
+   "n": 279,
+   "pf": 0.7699449761690025,
    "status": "FAIL",
    "streak": null,
-   "t": -1.8210856696528794,
-   "test_r": 0.1427905398096988,
+   "t": -1.8195354703943518,
+   "test_r": 0.1170305190864932,
    "tf": "5m",
    "title": "Failed breakout reversal",
-   "train_r": -0.33074465207862846,
+   "train_r": -0.3112961042796621,
    "verdict": "FAIL",
-   "win": 43.16546762589928
+   "win": 43.36917562724014
   },
   "LSM": {
    "avg_r": null,
@@ -286,7 +287,7 @@
    "win": null
   },
   "MRA": {
-   "avg_r": 0.13658722114174676,
+   "avg_r": 0.13874960933838312,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -294,20 +295,20 @@
     "win"
    ],
    "gate": null,
-   "n": 933,
-   "pf": 1.2207781091407301,
+   "n": 932,
+   "pf": 1.2243255063239906,
    "status": "FAIL",
    "streak": null,
-   "t": 2.5900936653862767,
-   "test_r": 0.10298717269272004,
+   "t": 2.6276653072773897,
+   "test_r": 0.10830663798794646,
    "tf": "1h",
    "title": "Mean reversion RSI+BB (no trend filter)",
-   "train_r": 0.15906739666936032,
+   "train_r": 0.1590630768047747,
    "verdict": "FAIL",
-   "win": 39.764201500535904
+   "win": 39.69957081545064
   },
   "MRB": {
-   "avg_r": 0.12109483236864522,
+   "avg_r": 0.12110821287261234,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -317,16 +318,16 @@
    ],
    "gate": null,
    "n": 1920,
-   "pf": 1.1870212024935027,
+   "pf": 1.187008290106781,
    "status": "FAIL",
    "streak": null,
-   "t": 3.051886750903308,
-   "test_r": 0.149980693351736,
+   "t": 3.0517815368883934,
+   "test_r": 0.15001414461165377,
    "tf": "1h",
    "title": "Mean reversion RSI+BB (HTF trend filter)",
    "train_r": 0.1018375917132514,
    "verdict": "FAIL",
-   "win": 36.770833333333336
+   "win": 36.666666666666664
   },
   "MTC": {
    "avg_r": null,
@@ -581,7 +582,7 @@
    "win": null
   },
   "RFD": {
-   "avg_r": -0.019561680778984094,
+   "avg_r": -0.020615686743323897,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -591,14 +592,14 @@
    ],
    "gate": null,
    "n": 139,
-   "pf": 0.9712480528652472,
+   "pf": 0.9696988647300961,
    "status": "FAIL",
    "streak": null,
-   "t": -0.1478467425438258,
-   "test_r": 0.29031796396755694,
+   "t": -0.15582620456621624,
+   "test_r": 0.24319343834507987,
    "tf": "1m",
    "title": "Range Fade (quiet sessions)",
-   "train_r": -0.22863710374050575,
+   "train_r": -0.19860738559815058,
    "verdict": "FAIL",
    "win": 51.07913669064749
   },
@@ -621,27 +622,26 @@
    "win": null
   },
   "SMM": {
-   "avg_r": 0.08232144537491398,
+   "avg_r": 0.12435996192774094,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
     "split/t",
     "PF",
-    "win",
-    "cost"
+    "win"
    ],
    "gate": null,
-   "n": 173,
-   "pf": 1.1164006957640926,
+   "n": 139,
+   "pf": 1.1747661133729148,
    "status": "FAIL",
    "streak": null,
-   "t": 0.6119142144661189,
-   "test_r": 0.23618481271047911,
+   "t": 0.8019239200428087,
+   "test_r": 0.24539651765056547,
    "tf": "1m",
    "title": "SuperTrend+MACD multi-confirm",
-   "train_r": -0.022245891649256538,
+   "train_r": 0.0426967436087268,
    "verdict": "FAIL",
-   "win": 39.30635838150289
+   "win": 38.84892086330935
   },
   "SMS": {
    "avg_r": 0.21045223986213396,
@@ -665,29 +665,7 @@
    "win": 35.748792270531396
   },
   "SWR": {
-   "avg_r": -0.03746564737463596,
-   "best_ladder": null,
-   "dd_pct": null,
-   "fail_reasons": [
-    "split/t",
-    "PF",
-    "cost"
-   ],
-   "gate": null,
-   "n": 82,
-   "pf": 0.9552414006828651,
-   "status": "FAIL",
-   "streak": null,
-   "t": -0.18446674574495295,
-   "test_r": 0.13075906281964533,
-   "tf": "1m",
-   "title": "Sweep & Reclaim",
-   "train_r": -0.15075983995445813,
-   "verdict": "FAIL",
-   "win": 40.243902439024396
-  },
-  "TKF": {
-   "avg_r": 0.10378720584084558,
+   "avg_r": -0.00357547022250421,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -697,17 +675,39 @@
     "cost"
    ],
    "gate": null,
-   "n": 227,
-   "pf": 1.142724852775618,
+   "n": 243,
+   "pf": 0.9943318451199039,
    "status": "FAIL",
    "streak": null,
-   "t": 0.827560699533234,
-   "test_r": 0.2686488976213574,
+   "t": -0.035148613179692166,
+   "test_r": 0.11514388742255645,
+   "tf": "5m",
+   "title": "Sweep & Reclaim",
+   "train_r": -0.08381338090675212,
+   "verdict": "FAIL",
+   "win": 32.510288065843625
+  },
+  "TKF": {
+   "avg_r": 0.11220550876526914,
+   "best_ladder": null,
+   "dd_pct": null,
+   "fail_reasons": [
+    "split/t",
+    "PF",
+    "win"
+   ],
+   "gate": null,
+   "n": 205,
+   "pf": 1.155128239661441,
+   "status": "FAIL",
+   "streak": null,
+   "t": 0.8507553594508985,
+   "test_r": 0.4034741334144604,
    "tf": "5m",
    "title": "TickVol Scalper: compression breakout (NY)",
-   "train_r": -0.006524661453467437,
+   "train_r": -0.08197357433419174,
    "verdict": "FAIL",
-   "win": 32.59911894273127
+   "win": 33.170731707317074
   },
   "TKM": {
    "avg_r": null,
@@ -746,7 +746,7 @@
    "win": null
   },
   "TPB": {
-   "avg_r": 0.0916151155377798,
+   "avg_r": 0.09185262096698842,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -755,20 +755,20 @@
     "win"
    ],
    "gate": null,
-   "n": 5255,
-   "pf": 1.1412086112639135,
+   "n": 5253,
+   "pf": 1.1415738866727987,
    "status": "FAIL",
    "streak": null,
-   "t": 3.9306460103582457,
-   "test_r": 0.10328628557193266,
+   "t": 3.9396585823034695,
+   "test_r": 0.10282824598606354,
    "tf": "1h",
    "title": "Trend Pullback EMA+RSI",
-   "train_r": 0.08383433551501122,
+   "train_r": 0.08453089332811316,
    "verdict": "FAIL",
-   "win": 36.78401522359657
+   "win": 36.778983438035404
   },
   "TPS": {
-   "avg_r": 0.12409257798246642,
+   "avg_r": 0.12412957116185998,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -776,17 +776,17 @@
     "win"
    ],
    "gate": null,
-   "n": 3921,
-   "pf": 1.1965636306761753,
+   "n": 3919,
+   "pf": 1.1966281935686263,
    "status": "FAIL",
    "streak": null,
-   "t": 4.829595089905695,
-   "test_r": 0.18472804455622285,
+   "t": 4.831634043186727,
+   "test_r": 0.18412147072794866,
    "tf": "1h",
    "title": "Trend Pullback + structure break",
-   "train_r": 0.08364315321451407,
+   "train_r": 0.084117959711572,
    "verdict": "FAIL",
-   "win": 38.40856924254017
+   "win": 38.428170451645826
   },
   "VCB": {
    "avg_r": null,
@@ -825,5 +825,5 @@
    "win": null
   }
  },
- "ts": 1796673517.6611316
+ "ts": 1796721279.6486168
 }
