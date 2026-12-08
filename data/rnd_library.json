@@ -1,6 +1,6 @@
 {
  "created": "2026-11-29 21:52",
- "cycles": 19,
+ "cycles": 20,
  "items": {
   "0021387003": {
    "c0": 2,
@@ -578,7 +578,7 @@
   },
   "029391eca4": {
    "c0": 5,
-   "c1": 11,
+   "c1": 20,
    "ev": [
     [
      "2026-12-01 07:35",
@@ -588,18 +588,18 @@
    "family": null,
    "first": "2026-12-01 07:35",
    "id": "029391eca4",
-   "last": "2026-12-04 06:39",
+   "last": "2026-12-08 04:15",
    "name": "1h Consolidation Breakout × Ribbon #530 · fix27",
    "origin": "improve",
    "parent": "4e1d27b1e0",
    "scr": {
-    "avg": 0.4429,
-    "c": 11,
-    "n": 1036,
-    "t": 8.464,
+    "avg": 0.4175,
+    "c": 20,
+    "n": 1045,
+    "t": 8.046,
     "tf": "1h"
    },
-   "seen": 5,
+   "seen": 6,
    "slots": [],
    "spec": {
     "all": [
@@ -1104,6 +1104,69 @@
    "stage": "screened",
    "tests": [],
    "why": "ribbon idea (guided random search)"
+  },
+  "04e0029882": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "cross",
+   "first": "2026-12-08 04:15",
+   "id": "04e0029882",
+   "last": "2026-12-08 04:15",
+   "name": "Cross #307",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.3343,
+    "c": 20,
+    "n": 97,
+    "t": 2.06,
+    "tf": "4h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      "x>",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      22.0
+     ],
+     [
+      "close",
+      ">",
+      "ema:100"
+     ]
+    ],
+    "cooldown": 12,
+    "family": "cross",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Cross #307",
+    "origin": "search",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "4h"
+    ],
+    "why": "cross idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "cross idea (guided random search)"
   },
   "04f5d23b40": {
    "c0": 8,
@@ -1961,6 +2024,79 @@
    "tests": [],
    "why": "Demands positive momentum (RSI > 50) and solid body close during 15m EMA9 pullbacks."
   },
+  "07584ddb37": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "rsi2",
+   "first": "2026-12-08 04:15",
+   "id": "07584ddb37",
+   "last": "2026-12-08 04:15",
+   "name": "Rsi2 #564",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.2976,
+    "c": 20,
+    "n": 1922,
+    "t": 7.949,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "rsi:2",
+      "<",
+      5.0
+     ],
+     [
+      "close",
+      ">",
+      "sma:200"
+     ],
+     [
+      "close",
+      "<",
+      "ema:5"
+     ],
+     [
+      "adx:14",
+      ">",
+      25.0
+     ],
+     [
+      "adx:14",
+      ">",
+      20.0
+     ]
+    ],
+    "cooldown": 12,
+    "family": "rsi2",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Rsi2 #564",
+    "origin": "search",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "rsi2 idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "rsi2 idea (guided random search)"
+  },
   "0789de6695": {
    "c0": 3,
    "c1": 3,
@@ -2356,6 +2492,84 @@
    "stage": "screened",
    "tests": [],
    "why": "Narrow hour window and add RSI filter to avoid choppy sessions, keeping ATR stop modest"
+  },
+  "0970ac785d": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "breakout",
+   "first": "2026-12-08 04:15",
+   "id": "0970ac785d",
+   "last": "2026-12-08 04:15",
+   "name": "Breakout #400",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.3675,
+    "c": 20,
+    "n": 1064,
+    "t": 7.325,
+    "tf": "1h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "close",
+      ">",
+      "hh:30"
+     ],
+     [
+      "volr:20",
+      ">",
+      1.6
+     ],
+     [
+      "close",
+      ">",
+      "ema:200"
+     ],
+     [
+      "closepos",
+      ">",
+      0.7
+     ],
+     [
+      "rng",
+      ">",
+      0.8
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ]
+    ],
+    "cooldown": 6,
+    "family": "breakout",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Breakout #400",
+    "origin": "search",
+    "stop": {
+     "k": 2.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "breakout idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "breakout idea (guided random search)"
   },
   "09e58bef26": {
    "c0": 13,
@@ -5465,6 +5679,79 @@
    "tests": [],
    "why": "Replaces tight ATR stop with structural swing stop and adds volume confirmation."
   },
+  "15ad80803f": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "inside",
+   "first": "2026-12-08 04:15",
+   "id": "15ad80803f",
+   "last": "2026-12-08 04:15",
+   "name": "Inside #946",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.4454,
+    "c": 20,
+    "n": 534,
+    "t": 6.011,
+    "tf": "1h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "inside",
+      "==",
+      1.0
+     ],
+     [
+      "close",
+      ">",
+      "ema:50"
+     ],
+     [
+      "slope:34",
+      ">",
+      0.05
+     ],
+     [
+      "rng",
+      ">",
+      0.8
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 12,
+    "family": "inside",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "name": "Inside #946",
+    "origin": "search",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "inside idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "inside idea (guided random search)"
+  },
   "1625849793": {
    "c0": 5,
    "c1": 5,
@@ -5996,7 +6283,7 @@
   },
   "18b562a0b3": {
    "c0": 13,
-   "c1": 13,
+   "c1": 20,
    "ev": [
     [
      "2026-12-04 23:14",
@@ -6006,18 +6293,18 @@
    "family": "ribbon",
    "first": "2026-12-04 23:14",
    "id": "18b562a0b3",
-   "last": "2026-12-04 23:14",
+   "last": "2026-12-08 04:15",
    "name": "Ribbon #530 × Ribbon #530 · v9",
    "origin": "mutation",
    "parent": "a9300f33a3",
    "scr": {
-    "avg": 0.3473,
-    "c": 13,
-    "n": 998,
-    "t": 6.766,
+    "avg": 0.3505,
+    "c": 20,
+    "n": 1002,
+    "t": 6.846,
     "tf": "15m"
    },
-   "seen": 1,
+   "seen": 2,
    "slots": [],
    "spec": {
     "all": [
@@ -6580,6 +6867,74 @@
    "tests": [],
    "why": "sweep idea (guided random search)"
   },
+  "1ae3098d71": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "squeeze",
+   "first": "2026-12-08 04:15",
+   "id": "1ae3098d71",
+   "last": "2026-12-08 04:15",
+   "name": "Squeeze #878",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.0388,
+    "c": 20,
+    "n": 3479,
+    "t": 1.482,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "atrp:14",
+      "<",
+      0.5
+     ],
+     [
+      "close",
+      ">",
+      "hh:20"
+     ],
+     [
+      "volr:20",
+      ">",
+      1.5
+     ],
+     [
+      "adx:14",
+      "<",
+      28.0
+     ]
+    ],
+    "cooldown": 6,
+    "family": "squeeze",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "name": "Squeeze #878",
+    "origin": "search",
+    "stop": {
+     "k": 1.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "squeeze idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "squeeze idea (guided random search)"
+  },
   "1afa382cc8": {
    "c0": 9,
    "c1": 9,
@@ -7061,6 +7416,79 @@
    "tests": [],
    "why": "momentum idea (guided random search)"
   },
+  "1d5822be75": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "wick",
+   "first": "2026-12-08 04:15",
+   "id": "1d5822be75",
+   "last": "2026-12-08 04:15",
+   "name": "Wick #357",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.2081,
+    "c": 20,
+    "n": 640,
+    "t": 3.465,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "low",
+      "<",
+      "ema:50"
+     ],
+     [
+      "close",
+      ">",
+      "ema:50"
+     ],
+     [
+      "lwick",
+      ">",
+      0.45
+     ],
+     [
+      "ema:50",
+      ">",
+      "ema:200"
+     ],
+     [
+      "adx:14",
+      ">",
+      25.0
+     ]
+    ],
+    "cooldown": 3,
+    "family": "wick",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "name": "Wick #357",
+    "origin": "search",
+    "stop": {
+     "buf": 0.2,
+     "kind": "candle"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "wick idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "wick idea (guided random search)"
+  },
   "1d9990f566": {
    "c0": 15,
    "c1": 18,
@@ -7296,6 +7724,152 @@
    "stage": "screened",
    "tests": [],
    "why": "Use a strong volume surge to catch a pullback to the 30‑EMA within a confirmed uptrend"
+  },
+  "1e2e782296": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "breakout",
+   "first": "2026-12-08 04:15",
+   "id": "1e2e782296",
+   "last": "2026-12-08 04:15",
+   "name": "Breakout #881",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.2782,
+    "c": 20,
+    "n": 3121,
+    "t": 9.749,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "close",
+      ">",
+      "hh:10"
+     ],
+     [
+      "volr:20",
+      ">",
+      2.0
+     ],
+     [
+      "close",
+      ">",
+      "ema:100"
+     ],
+     [
+      "closepos",
+      ">",
+      0.8
+     ],
+     [
+      "rng",
+      ">",
+      0.8
+     ]
+    ],
+    "cooldown": 6,
+    "family": "breakout",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "name": "Breakout #881",
+    "origin": "search",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "breakout idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "breakout idea (guided random search)"
+  },
+  "1f06cd0395": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (AI · groq)"
+    ]
+   ],
+   "family": null,
+   "first": "2026-12-08 04:15",
+   "id": "1f06cd0395",
+   "last": "2026-12-08 04:15",
+   "name": "4h Swing Break + 15m Confirmation",
+   "origin": "ai:groq",
+   "parent": null,
+   "scr": {
+    "avg": 0.2336,
+    "c": 20,
+    "n": 1295,
+    "t": 5.255,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "close",
+      "x>",
+      "hh:20"
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ],
+     [
+      "atrp:14",
+      "<",
+      2.0
+     ],
+     [
+      "hour",
+      ">=",
+      9.0
+     ],
+     [
+      "hour",
+      "<",
+      17.0
+     ]
+    ],
+    "cooldown": 8,
+    "id": "",
+    "max_stop_atr": 3.5,
+    "min_risk_pct": 0.2,
+    "name": "4h Swing Break + 15m Confirmation",
+    "origin": "ai:groq",
+    "stop": {
+     "buf": 0.2,
+     "kind": "swing",
+     "n": 8
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "uses a swing‑stop to lock in larger moves after a 4h uptrend, filtered by a fresh 15m high breakout."
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "uses a swing‑stop to lock in larger moves after a 4h uptrend, filtered by a fresh 15m high breakout."
   },
   "1f0e1bca5e": {
    "c0": 7,
@@ -7978,7 +8552,7 @@
   },
   "21f28ffca3": {
    "c0": 13,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-12-04 23:14",
@@ -7988,18 +8562,18 @@
    "family": "ribbon",
    "first": "2026-12-04 23:14",
    "id": "21f28ffca3",
-   "last": "2026-12-07 14:19",
+   "last": "2026-12-08 04:15",
    "name": "Ribbon #530 × Ribbon #530 · fix9",
    "origin": "improve",
    "parent": "e308ad4349",
    "scr": {
-    "avg": 0.3259,
-    "c": 19,
-    "n": 1969,
-    "t": 8.763,
+    "avg": 0.32,
+    "c": 20,
+    "n": 1971,
+    "t": 8.608,
     "tf": "15m"
    },
-   "seen": 2,
+   "seen": 3,
    "slots": [],
    "spec": {
     "all": [
@@ -8617,7 +9191,7 @@
     "win": 46.05263157894737
    },
    "c0": 5,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-12-01 07:35",
@@ -8639,7 +9213,7 @@
    "family": "ribbon",
    "first": "2026-12-01 07:35",
    "id": "260158c3cf",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "Ribbon #530 × Ribbon #530",
    "origin": "crossover",
    "parent": "8aff081aaa",
@@ -8700,26 +9274,6 @@
    "stage": "lab",
    "status": "CAND",
    "tests": [
-    {
-     "avg": 0.08556293132223988,
-     "c": 10,
-     "dd": null,
-     "fails": [],
-     "gp": null,
-     "gt": null,
-     "lad": null,
-     "n": 3221,
-     "pf": 1.1317668324883448,
-     "st": "CAND",
-     "stk": null,
-     "sym": 0.782608695652174,
-     "t": 2.906962910478949,
-     "te": 0.1430530317381448,
-     "tf": "15m",
-     "tr": 0.047206440930883005,
-     "ts": "2026-12-03 19:42",
-     "win": 38.652592362620304
-    },
     {
      "avg": 0.0930411194909289,
      "c": 11,
@@ -8899,6 +9453,26 @@
      "tr": 0.03345512642478917,
      "ts": "2026-12-07 17:54",
      "win": 45.733489187609585
+    },
+    {
+     "avg": 0.08528835764910883,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 3292,
+     "pf": 1.14804450366383,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.8636363636363636,
+     "t": 3.455840130196732,
+     "te": 0.16811421753962383,
+     "tf": "15m",
+     "tr": 0.030057138674016028,
+     "ts": "2026-12-08 07:37",
+     "win": 45.534629404617256
     }
    ],
    "why": "ribbon idea (guided random search)"
@@ -11224,7 +11798,7 @@
   },
   "3059932f27": {
    "c0": 10,
-   "c1": 18,
+   "c1": 20,
    "ev": [
     [
      "2026-12-03 16:17",
@@ -11234,18 +11808,18 @@
    "family": "ribbon",
    "first": "2026-12-03 16:17",
    "id": "3059932f27",
-   "last": "2026-12-06 21:15",
+   "last": "2026-12-08 04:15",
    "name": "Ribbon #530 × Ribbon #530 · fix84",
    "origin": "improve",
    "parent": "e308ad4349",
    "scr": {
-    "avg": 0.3596,
-    "c": 18,
+    "avg": 0.3605,
+    "c": 20,
     "n": 1276,
-    "t": 7.761,
+    "t": 7.774,
     "tf": "15m"
    },
-   "seen": 3,
+   "seen": 4,
    "slots": [],
    "spec": {
     "all": [
@@ -13272,7 +13846,7 @@
   },
   "38e613ab3a": {
    "c0": 6,
-   "c1": 6,
+   "c1": 20,
    "ev": [
     [
      "2026-12-02 05:08",
@@ -13282,18 +13856,18 @@
    "family": "ribbon",
    "first": "2026-12-02 05:08",
    "id": "38e613ab3a",
-   "last": "2026-12-02 05:08",
+   "last": "2026-12-08 04:15",
    "name": "Ribbon #530 · v6",
    "origin": "mutation",
    "parent": "5945029ac8",
    "scr": {
-    "avg": 0.3373,
-    "c": 6,
-    "n": 2044,
-    "t": 9.348,
+    "avg": 0.3391,
+    "c": 20,
+    "n": 2058,
+    "t": 9.438,
     "tf": "15m"
    },
-   "seen": 1,
+   "seen": 2,
    "slots": [],
    "spec": {
     "all": [
@@ -13431,6 +14005,78 @@
    "stage": "screened",
    "tests": [],
    "why": "session idea (guided random search)"
+  },
+  "3a254b8327": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Crossover), derived from #2fe09e358b"
+    ]
+   ],
+   "family": "ribbon",
+   "first": "2026-12-08 04:15",
+   "id": "3a254b8327",
+   "last": "2026-12-08 04:15",
+   "name": "Ribbon #906 × 1h Consolidation Breakout",
+   "origin": "crossover",
+   "parent": "2fe09e358b",
+   "scr": {
+    "avg": 0.1327,
+    "c": 20,
+    "n": 2393,
+    "t": 4.205,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      22.0
+     ],
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "volr:14",
+      ">",
+      1.5
+     ]
+    ],
+    "cooldown": 6,
+    "created": "2026-11-29T22:30Z",
+    "family": "ribbon",
+    "id": "RD9",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "move": "crossover",
+    "name": "Ribbon #906 × 1h Consolidation Breakout",
+    "origin": "crossover",
+    "parent": "2fe09e358b",
+    "stop": {
+     "buf": 0.4,
+     "kind": "candle"
+    },
+    "tfs": [
+     "5m",
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "ribbon idea (guided random search)"
   },
   "3a57c41e90": {
    "c0": 18,
@@ -16300,6 +16946,70 @@
    "tests": [],
    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
   },
+  "48a4c79756": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "cross",
+   "first": "2026-12-08 04:15",
+   "id": "48a4c79756",
+   "last": "2026-12-08 04:15",
+   "name": "Cross #328",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.4531,
+    "c": 20,
+    "n": 173,
+    "t": 3.325,
+    "tf": "4h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ema:12",
+      "x>",
+      "ema:26"
+     ],
+     [
+      "adx:14",
+      ">",
+      18.0
+     ],
+     [
+      "close",
+      ">",
+      "ema:100"
+     ]
+    ],
+    "cooldown": 3,
+    "family": "cross",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Cross #328",
+    "origin": "search",
+    "stop": {
+     "k": 2.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "5m",
+     "4h"
+    ],
+    "why": "cross idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "cross idea (guided random search)"
+  },
   "48e27b2082": {
    "best": {
     "avg": 0.014457455710202684,
@@ -16431,7 +17141,7 @@
   },
   "49f08d03ea": {
    "c0": 19,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-12-07 14:19",
@@ -16441,18 +17151,18 @@
    "family": null,
    "first": "2026-12-07 14:19",
    "id": "49f08d03ea",
-   "last": "2026-12-07 14:19",
+   "last": "2026-12-08 04:15",
    "name": "1h Consolidation Breakout × Ribbon #530 · fix73",
    "origin": "improve",
    "parent": "95d7dd32d2",
    "scr": {
-    "avg": 0.448,
-    "c": 19,
-    "n": 1012,
-    "t": 8.417,
+    "avg": 0.4262,
+    "c": 20,
+    "n": 1019,
+    "t": 8.076,
     "tf": "1h"
    },
-   "seen": 1,
+   "seen": 2,
    "slots": [],
    "spec": {
     "all": [
@@ -16583,6 +17293,77 @@
    "stage": "screened",
    "tests": [],
    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+  },
+  "4a6926b5e7": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Crossover), derived from #d6be1b7785"
+    ]
+   ],
+   "family": "ribbon",
+   "first": "2026-12-08 04:15",
+   "id": "4a6926b5e7",
+   "last": "2026-12-08 04:15",
+   "name": "Ribbon #530 × Ribbon #530",
+   "origin": "crossover",
+   "parent": "d6be1b7785",
+   "scr": {
+    "avg": 0.3046,
+    "c": 20,
+    "n": 2403,
+    "t": 9.249,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "adx:14",
+      ">",
+      28.6
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T20:22Z",
+    "family": "ribbon",
+    "id": "RD2",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "crossover",
+    "name": "Ribbon #530 × Ribbon #530",
+    "origin": "crossover",
+    "parent": "d6be1b7785",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "ribbon idea (guided random search)"
   },
   "4a993de899": {
    "c0": 18,
@@ -17355,7 +18136,7 @@
     "win": 36.32518796992481
    },
    "c0": 4,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-11-30 20:22",
@@ -17377,7 +18158,7 @@
    "family": null,
    "first": "2026-11-30 20:22",
    "id": "4e1d27b1e0",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "1h Consolidation Breakout × Ribbon #530 · fix24",
    "origin": "improve",
    "parent": "e727a57102",
@@ -17442,26 +18223,6 @@
    "stage": "lab",
    "status": "CAND",
    "tests": [
-    {
-     "avg": 0.11287768441356194,
-     "c": 10,
-     "dd": null,
-     "fails": [],
-     "gp": null,
-     "gt": null,
-     "lad": null,
-     "n": 2140,
-     "pf": 1.1709633360984348,
-     "st": "CAND",
-     "stk": null,
-     "sym": 0.6521739130434783,
-     "t": 2.9689901307803317,
-     "te": 0.10053157322947427,
-     "tf": "1h",
-     "tr": 0.12110842520295369,
-     "ts": "2026-12-03 19:42",
-     "win": 36.12149532710281
-    },
     {
      "avg": 0.11389642393618103,
      "c": 11,
@@ -17640,6 +18401,26 @@
      "tf": "1h",
      "tr": 0.0974516183610464,
      "ts": "2026-12-07 17:54",
+     "win": 35.75920934411501
+    },
+    {
+     "avg": 0.10288343376354167,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 2226,
+     "pf": 1.1549880956958156,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.6666666666666666,
+     "t": 2.7647420621661603,
+     "te": 0.10809316062804175,
+     "tf": "1h",
+     "tr": 0.09940638010341464,
+     "ts": "2026-12-08 07:37",
      "win": 35.75920934411501
     }
    ],
@@ -18746,6 +19527,79 @@
    "tests": [],
    "why": "squeeze idea (guided random search)"
   },
+  "522491813e": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "breakout",
+   "first": "2026-12-08 04:15",
+   "id": "522491813e",
+   "last": "2026-12-08 04:15",
+   "name": "Breakout #881",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.3835,
+    "c": 20,
+    "n": 828,
+    "t": 6.494,
+    "tf": "1h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "close",
+      ">",
+      "hh:10"
+     ],
+     [
+      "volr:20",
+      ">",
+      2.0
+     ],
+     [
+      "close",
+      ">",
+      "ema:100"
+     ],
+     [
+      "closepos",
+      ">",
+      0.8
+     ],
+     [
+      "rng",
+      ">",
+      0.8
+     ]
+    ],
+    "cooldown": 6,
+    "family": "breakout",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "name": "Breakout #881",
+    "origin": "search",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "breakout idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "breakout idea (guided random search)"
+  },
   "52bad2ec0a": {
    "c0": 13,
    "c1": 13,
@@ -19260,6 +20114,79 @@
    "tests": [],
    "why": "ribbon idea (guided random search)"
   },
+  "556717f194": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "rsi2",
+   "first": "2026-12-08 04:15",
+   "id": "556717f194",
+   "last": "2026-12-08 04:15",
+   "name": "Rsi2 #387",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.251,
+    "c": 20,
+    "n": 244,
+    "t": 2.585,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "rsi:2",
+      "<",
+      5.0
+     ],
+     [
+      "close",
+      ">",
+      "sma:100"
+     ],
+     [
+      "close",
+      "<",
+      "ema:5"
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "body",
+      ">",
+      0.4
+     ]
+    ],
+    "cooldown": 12,
+    "family": "rsi2",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "name": "Rsi2 #387",
+    "origin": "search",
+    "stop": {
+     "buf": 0.1,
+     "kind": "candle"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "rsi2 idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "rsi2 idea (guided random search)"
+  },
   "55f3d08f51": {
    "c0": 8,
    "c1": 8,
@@ -19714,27 +20641,27 @@
   },
   "56c8733644": {
    "best": {
-    "avg": 0.21569407452630973,
-    "c": 18,
+    "avg": 0.21606058029832964,
+    "c": 20,
     "dd": null,
     "fails": [],
     "gp": null,
     "gt": null,
     "lad": null,
     "n": 799,
-    "pf": 1.3478623381291492,
+    "pf": 1.348394289301849,
     "st": "CAND",
     "stk": null,
     "sym": 0.8181818181818182,
-    "t": 3.452609317684194,
-    "te": 0.40546425666457503,
+    "t": 3.4573373541358796,
+    "te": 0.4063793757640872,
     "tf": "4h",
     "tr": 0.08891649982016174,
-    "ts": "2026-12-07 00:40",
+    "ts": "2026-12-08 07:37",
     "win": 38.67334167709637
    },
    "c0": 3,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-11-30 16:19",
@@ -19756,7 +20683,7 @@
    "family": "session",
    "first": "2026-11-30 16:19",
    "id": "56c8733644",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "Session #522 · fix72",
    "origin": "improve",
    "parent": "6f0908e09d",
@@ -19827,26 +20754,6 @@
    "stage": "lab",
    "status": "CAND",
    "tests": [
-    {
-     "avg": 0.1872301570131396,
-     "c": 10,
-     "dd": null,
-     "fails": [],
-     "gp": null,
-     "gt": null,
-     "lad": null,
-     "n": 830,
-     "pf": 1.3004673170135042,
-     "st": "CAND",
-     "stk": null,
-     "sym": 0.782608695652174,
-     "t": 3.1037614590362113,
-     "te": 0.3565340282040689,
-     "tf": "4h",
-     "tr": 0.0743609095525201,
-     "ts": "2026-12-03 19:42",
-     "win": 38.433734939759034
-    },
     {
      "avg": 0.19220744761813915,
      "c": 11,
@@ -20025,6 +20932,26 @@
      "tf": "4h",
      "tr": 0.08891649982016174,
      "ts": "2026-12-07 17:54",
+     "win": 38.67334167709637
+    },
+    {
+     "avg": 0.21606058029832964,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 799,
+     "pf": 1.348394289301849,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.8181818181818182,
+     "t": 3.4573373541358796,
+     "te": 0.4063793757640872,
+     "tf": "4h",
+     "tr": 0.08891649982016174,
+     "ts": "2026-12-08 07:37",
      "win": 38.67334167709637
     }
    ],
@@ -20322,6 +21249,82 @@
    "tests": [],
    "why": "session idea (guided random search)"
   },
+  "58cc8bb1f8": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Mutation), derived from #da5bf10a1b"
+    ]
+   ],
+   "family": null,
+   "first": "2026-12-08 04:15",
+   "id": "58cc8bb1f8",
+   "last": "2026-12-08 04:15",
+   "name": "1h Consolidation Breakout × Ribbon #530 · v2",
+   "origin": "mutation",
+   "parent": "da5bf10a1b",
+   "scr": {
+    "avg": 0.4527,
+    "c": 20,
+    "n": 657,
+    "t": 6.864,
+    "tf": "1h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "close",
+      "x>",
+      "hh:24"
+     ],
+     [
+      "volr:14",
+      ">",
+      1.5
+     ],
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "atrp:14",
+      "<",
+      1.5
+     ]
+    ],
+    "cooldown": 12,
+    "created": "2026-11-30T20:22Z",
+    "id": "RD9",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "swap_stop",
+    "name": "1h Consolidation Breakout × Ribbon #530 · v2",
+    "origin": "mutation",
+    "parent": "da5bf10a1b",
+    "stop": {
+     "buf": 0.3,
+     "kind": "swing",
+     "n": 8
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+  },
   "58e816e640": {
    "c0": 7,
    "c1": 7,
@@ -20474,6 +21477,82 @@
    "tests": [],
    "why": "Uses swing stop and mandatory 4h HTF trend confirmation to filter fakeouts on 1h breakouts."
   },
+  "58fb539a2a": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "volspike",
+   "first": "2026-12-08 04:15",
+   "id": "58fb539a2a",
+   "last": "2026-12-08 04:15",
+   "name": "Volspike #649",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.312,
+    "c": 20,
+    "n": 1296,
+    "t": 6.932,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "volr:20",
+      ">",
+      2.0
+     ],
+     [
+      "closepos",
+      ">",
+      0.7
+     ],
+     [
+      "body",
+      ">",
+      0.5
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ],
+     [
+      "adx:14",
+      ">",
+      25.0
+     ]
+    ],
+    "cooldown": 3,
+    "family": "volspike",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "name": "Volspike #649",
+    "origin": "search",
+    "stop": {
+     "buf": 0.3,
+     "kind": "swing",
+     "n": 5
+    },
+    "tfs": [
+     "5m",
+     "15m",
+     "4h"
+    ],
+    "why": "volspike idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "volspike idea (guided random search)"
+  },
   "591c2b79ce": {
    "c0": 4,
    "c1": 4,
@@ -20571,7 +21650,7 @@
     "win": 40.24122807017544
    },
    "c0": 3,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-11-30 16:19",
@@ -20601,7 +21680,7 @@
    "family": "ribbon",
    "first": "2026-11-30 16:19",
    "id": "5945029ac8",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "Ribbon #530 · v4",
    "origin": "mutation",
    "parent": "3b8990d248",
@@ -20677,26 +21756,6 @@
    "stage": "lab",
    "status": "CAND",
    "tests": [
-    {
-     "avg": 0.11111382831504416,
-     "c": 10,
-     "dd": null,
-     "fails": [],
-     "gp": null,
-     "gt": null,
-     "lad": null,
-     "n": 2716,
-     "pf": 1.170585524183095,
-     "st": "CAND",
-     "stk": null,
-     "sym": 0.782608695652174,
-     "t": 3.3988442631463256,
-     "te": 0.19497034623972964,
-     "tf": "15m",
-     "tr": 0.05515800573423808,
-     "ts": "2026-12-03 19:42",
-     "win": 39.2120765832106
-    },
     {
      "avg": 0.12384729434474537,
      "c": 11,
@@ -20876,6 +21935,26 @@
      "tr": 0.05423966381151664,
      "ts": "2026-12-07 17:54",
      "win": 39.355581127733025
+    },
+    {
+     "avg": 0.10538995664128156,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 2671,
+     "pf": 1.1856080276796916,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.8695652173913043,
+     "t": 3.8413560321551183,
+     "te": 0.19781964351797718,
+     "tf": "15m",
+     "tr": 0.043712468956395384,
+     "ts": "2026-12-08 07:37",
+     "win": 46.08760763758892
     }
    ],
    "why": "ribbon idea (guided random search)"
@@ -23409,6 +24488,80 @@
    "tests": [],
    "why": "ribbon idea (guided random search)"
   },
+  "685ec771ce": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "ribbon",
+   "first": "2026-12-08 04:15",
+   "id": "685ec771ce",
+   "last": "2026-12-08 04:15",
+   "name": "Ribbon #363",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.1741,
+    "c": 20,
+    "n": 6201,
+    "t": 8.718,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      18.0
+     ]
+    ],
+    "cooldown": 3,
+    "family": "ribbon",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Ribbon #363",
+    "origin": "search",
+    "stop": {
+     "buf": 0.3,
+     "kind": "swing",
+     "n": 5
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "ribbon idea (guided random search)"
+  },
   "686ad1a4e4": {
    "c0": 11,
    "c1": 16,
@@ -23794,6 +24947,69 @@
    "stage": "screened",
    "tests": [],
    "why": "ribbon idea (guided random search)"
+  },
+  "6a20574982": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "rsi2",
+   "first": "2026-12-08 04:15",
+   "id": "6a20574982",
+   "last": "2026-12-08 04:15",
+   "name": "Rsi2 #259",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.5587,
+    "c": 20,
+    "n": 176,
+    "t": 4.313,
+    "tf": "4h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "rsi:2",
+      "<",
+      15.0
+     ],
+     [
+      "close",
+      ">",
+      "sma:200"
+     ],
+     [
+      "close",
+      "<",
+      "ema:5"
+     ]
+    ],
+    "cooldown": 3,
+    "family": "rsi2",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Rsi2 #259",
+    "origin": "search",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "4h"
+    ],
+    "why": "rsi2 idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "rsi2 idea (guided random search)"
   },
   "6a7b423dcc": {
    "c0": 7,
@@ -24846,7 +26062,7 @@
   },
   "71b37caf40": {
    "c0": 6,
-   "c1": 6,
+   "c1": 20,
    "ev": [
     [
      "2026-12-02 05:08",
@@ -24856,18 +26072,18 @@
    "family": "ribbon",
    "first": "2026-12-02 05:08",
    "id": "71b37caf40",
-   "last": "2026-12-02 05:08",
+   "last": "2026-12-08 04:15",
    "name": "Ribbon #530 × Ribbon #530 · fix22",
    "origin": "improve",
    "parent": "260158c3cf",
    "scr": {
-    "avg": 0.3629,
-    "c": 6,
-    "n": 1768,
-    "t": 9.397,
+    "avg": 0.3523,
+    "c": 20,
+    "n": 1776,
+    "t": 9.152,
     "tf": "15m"
    },
-   "seen": 1,
+   "seen": 2,
    "slots": [],
    "spec": {
     "all": [
@@ -26775,6 +27991,86 @@
    "tests": [],
    "why": "ribbon idea (guided random search)"
   },
+  "7b1b4b20a5": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Mutation), derived from #da5bf10a1b"
+    ]
+   ],
+   "family": null,
+   "first": "2026-12-08 04:15",
+   "id": "7b1b4b20a5",
+   "last": "2026-12-08 04:15",
+   "name": "1h Consolidation Breakout × Ribbon #530 · v8",
+   "origin": "mutation",
+   "parent": "da5bf10a1b",
+   "scr": {
+    "avg": 0.5934,
+    "c": 20,
+    "n": 526,
+    "t": 7.764,
+    "tf": "1h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "close",
+      "x>",
+      "hh:24"
+     ],
+     [
+      "volr:14",
+      ">",
+      1.5
+     ],
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "atrp:14",
+      "<",
+      1.5
+     ],
+     [
+      "adx:14",
+      ">",
+      25.0
+     ]
+    ],
+    "cooldown": 12,
+    "created": "2026-11-30T20:22Z",
+    "id": "RD9",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "swap_stop",
+    "name": "1h Consolidation Breakout × Ribbon #530 · v8",
+    "origin": "mutation",
+    "parent": "da5bf10a1b",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+  },
   "7cd7ab320f": {
    "best": {
     "avg": 0.052488156854155074,
@@ -27003,6 +28299,82 @@
    "tests": [],
    "why": "session idea (guided random search)"
   },
+  "7ec3114645": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Mutation), derived from #260158c3cf"
+    ]
+   ],
+   "family": "ribbon",
+   "first": "2026-12-08 04:15",
+   "id": "7ec3114645",
+   "last": "2026-12-08 04:15",
+   "name": "Ribbon #530 × Ribbon #530 · v6",
+   "origin": "mutation",
+   "parent": "260158c3cf",
+   "scr": {
+    "avg": 0.3642,
+    "c": 20,
+    "n": 2481,
+    "t": 11.053,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      24.3
+     ],
+     [
+      "rng",
+      ">",
+      0.8
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-12-01T07:35Z",
+    "family": "ribbon",
+    "id": "RD11",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "tweak",
+    "name": "Ribbon #530 × Ribbon #530 · v6",
+    "origin": "mutation",
+    "parent": "260158c3cf",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "ribbon idea (guided random search)"
+  },
   "7ef1e1b9cb": {
    "c0": 4,
    "c1": 4,
@@ -27066,6 +28438,82 @@
    "stage": "screened",
    "tests": [],
    "why": "inside idea (guided random search)"
+  },
+  "7f2eac365f": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto-improve), derived from #a9300f33a3"
+    ]
+   ],
+   "family": "ribbon",
+   "first": "2026-12-08 04:15",
+   "id": "7f2eac365f",
+   "last": "2026-12-08 04:15",
+   "name": "Ribbon #530 × Ribbon #530 · fix58",
+   "origin": "improve",
+   "parent": "a9300f33a3",
+   "scr": {
+    "avg": 0.3635,
+    "c": 20,
+    "n": 1245,
+    "t": 7.759,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      37.2
+     ],
+     [
+      "atrp:14",
+      "<",
+      1.5
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-12-04T06:39Z",
+    "family": "ribbon",
+    "id": "RD3",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "tighten",
+    "name": "Ribbon #530 × Ribbon #530 · fix58",
+    "origin": "improve",
+    "parent": "a9300f33a3",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "ribbon idea (guided random search)"
   },
   "7f33d73188": {
    "c0": 17,
@@ -30535,6 +31983,85 @@
    "tests": [],
    "why": "rsi2 idea (guided random search)"
   },
+  "90e7c121b4": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "session",
+   "first": "2026-12-08 04:15",
+   "id": "90e7c121b4",
+   "last": "2026-12-08 04:15",
+   "name": "Session #800",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.1424,
+    "c": 20,
+    "n": 2656,
+    "t": 4.712,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "hour",
+      ">=",
+      8.0
+     ],
+     [
+      "hour",
+      "<",
+      14.0
+     ],
+     [
+      "close",
+      ">",
+      "hh:10"
+     ],
+     [
+      "volr:20",
+      ">",
+      1.2
+     ],
+     [
+      "adx:14",
+      ">",
+      18.0
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ]
+    ],
+    "cooldown": 6,
+    "family": "session",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Session #800",
+    "origin": "search",
+    "stop": {
+     "buf": 0.4,
+     "kind": "candle"
+    },
+    "tfs": [
+     "5m",
+     "15m"
+    ],
+    "why": "session idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "session idea (guided random search)"
+  },
   "91cffdf1be": {
    "best": {
     "avg": 0.13687977189831285,
@@ -31851,7 +33378,7 @@
     "win": 35.74193548387097
    },
    "c0": 5,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-12-01 07:35",
@@ -31873,7 +33400,7 @@
    "family": null,
    "first": "2026-12-01 07:35",
    "id": "95d7dd32d2",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "1h Consolidation Breakout × Ribbon #530 · v9",
    "origin": "mutation",
    "parent": "da5bf10a1b",
@@ -31943,26 +33470,6 @@
    "stage": "lab",
    "status": "CAND",
    "tests": [
-    {
-     "avg": 0.10275513715159228,
-     "c": 10,
-     "dd": null,
-     "fails": [],
-     "gp": null,
-     "gt": null,
-     "lad": null,
-     "n": 2327,
-     "pf": 1.153622014841857,
-     "st": "CAND",
-     "stk": null,
-     "sym": 0.75,
-     "t": 2.7994670500991834,
-     "te": 0.08929427060073147,
-     "tf": "1h",
-     "tr": 0.1117322623370159,
-     "ts": "2026-12-03 19:42",
-     "win": 35.711216158143536
-    },
     {
      "avg": 0.10436221581565865,
      "c": 11,
@@ -32142,9 +33649,101 @@
      "tr": 0.11269648602957072,
      "ts": "2026-12-07 17:54",
      "win": 35.56322831247303
+    },
+    {
+     "avg": 0.10182514770053389,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 2317,
+     "pf": 1.1519949688697069,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.7916666666666666,
+     "t": 2.7641323662495405,
+     "te": 0.08270889397515875,
+     "tf": "1h",
+     "tr": 0.11457390108429129,
+     "ts": "2026-12-08 07:37",
+     "win": 35.6063875701338
     }
    ],
    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+  },
+  "96136988be": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (AI · groq)"
+    ]
+   ],
+   "family": null,
+   "first": "2026-12-08 04:15",
+   "id": "96136988be",
+   "last": "2026-12-08 04:15",
+   "name": "HTF Trend Filter 15m",
+   "origin": "ai:groq",
+   "parent": null,
+   "scr": {
+    "avg": 0.192,
+    "c": 20,
+    "n": 4272,
+    "t": 8.014,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "htf:1h:trend",
+      "==",
+      1.0
+     ],
+     [
+      "volr:14",
+      ">",
+      1.2
+     ],
+     [
+      "adx:14",
+      ">",
+      25.0
+     ]
+    ],
+    "cooldown": 6,
+    "id": "",
+    "max_stop_atr": 3.5,
+    "min_risk_pct": 0.2,
+    "name": "HTF Trend Filter 15m",
+    "origin": "ai:groq",
+    "stop": {
+     "k": 1.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "adds a 1h trend filter and volume strength to the classic EMA ribbon, reducing choppy entries."
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "adds a 1h trend filter and volume strength to the classic EMA ribbon, reducing choppy entries."
   },
   "96cde125f1": {
    "c0": 13,
@@ -32737,9 +34336,88 @@
    "tests": [],
    "why": "ribbon idea (guided random search)"
   },
+  "9970cd2b57": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (AI fix · groq), derived from #Ribbon #530 × Ribbon #530 · v6"
+    ]
+   ],
+   "family": null,
+   "first": "2026-12-08 04:15",
+   "id": "9970cd2b57",
+   "last": "2026-12-08 04:15",
+   "name": "Ribbon #530 × Ribbon #530 · v6‑fix",
+   "origin": "ai-fix:groq",
+   "parent": "Ribbon #530 × Ribbon #530 · v6",
+   "scr": {
+    "avg": 0.1614,
+    "c": 20,
+    "n": 1093,
+    "t": 3.413,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      28.6
+     ],
+     [
+      "htf:1h:trend",
+      "==",
+      1.0
+     ],
+     [
+      "volr:14",
+      ">",
+      1.3
+     ]
+    ],
+    "cooldown": 5,
+    "id": "",
+    "max_stop_atr": 3.0,
+    "min_risk_pct": 0.25,
+    "name": "Ribbon #530 × Ribbon #530 · v6‑fix",
+    "origin": "ai-fix:groq",
+    "parent": "Ribbon #530 × Ribbon #530 · v6",
+    "parent_name": "Ribbon #530 × Ribbon #530 · v6",
+    "stop": {
+     "k": 1.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "adds a 1h trend filter and volume strength, narrows the ATR stop to improve profit factor and win rate."
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "adds a 1h trend filter and volume strength, narrows the ATR stop to improve profit factor and win rate."
+  },
   "9a7a03fa85": {
    "c0": 9,
-   "c1": 18,
+   "c1": 20,
    "ev": [
     [
      "2026-12-03 05:39",
@@ -32749,18 +34427,18 @@
    "family": null,
    "first": "2026-12-03 05:39",
    "id": "9a7a03fa85",
-   "last": "2026-12-06 21:15",
+   "last": "2026-12-08 04:15",
    "name": "1h Consolidation Breakout × Ribbon #530 · fix8",
    "origin": "improve",
    "parent": "95d7dd32d2",
    "scr": {
-    "avg": 0.4721,
-    "c": 18,
-    "n": 833,
-    "t": 7.968,
+    "avg": 0.448,
+    "c": 20,
+    "n": 831,
+    "t": 7.584,
     "tf": "1h"
    },
-   "seen": 3,
+   "seen": 4,
    "slots": [],
    "spec": {
     "all": [
@@ -33159,7 +34837,7 @@
     "win": 44.9901768172888
    },
    "c0": 11,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-12-04 06:39",
@@ -33181,7 +34859,7 @@
    "family": "ribbon",
    "first": "2026-12-04 06:39",
    "id": "9ba309e3a0",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "Ribbon #530 × Ribbon #530 · fix45",
    "origin": "improve",
    "parent": "260158c3cf",
@@ -33426,6 +35104,26 @@
      "tr": 0.013716693477888965,
      "ts": "2026-12-07 17:54",
      "win": 44.9901768172888
+    },
+    {
+     "avg": 0.0773527868055391,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 2886,
+     "pf": 1.1196627146997076,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.7272727272727273,
+     "t": 2.5139902703220725,
+     "te": 0.19016431912561438,
+     "tf": "15m",
+     "tr": 0.002079927285211502,
+     "ts": "2026-12-08 07:37",
+     "win": 38.496188496188495
     }
    ],
    "why": "ribbon idea (guided random search)"
@@ -34803,6 +36501,75 @@
    "tests": [],
    "why": "ribbon idea (guided random search)"
   },
+  "a429551515": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "wick",
+   "first": "2026-12-08 04:15",
+   "id": "a429551515",
+   "last": "2026-12-08 04:15",
+   "name": "Wick #112",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.1428,
+    "c": 20,
+    "n": 2557,
+    "t": 4.634,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "low",
+      "<",
+      "ema:50"
+     ],
+     [
+      "close",
+      ">",
+      "ema:50"
+     ],
+     [
+      "lwick",
+      ">",
+      0.55
+     ],
+     [
+      "ema:50",
+      ">",
+      "ema:100"
+     ]
+    ],
+    "cooldown": 12,
+    "family": "wick",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "name": "Wick #112",
+    "origin": "search",
+    "stop": {
+     "k": 2.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "5m",
+     "15m"
+    ],
+    "why": "wick idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "wick idea (guided random search)"
+  },
   "a4a717adc3": {
    "c0": 8,
    "c1": 8,
@@ -34956,6 +36723,79 @@
    "stage": "screened",
    "tests": [],
    "why": "Enters 15m upper band expansion following volatility compression with 1h trend alignment."
+  },
+  "a4b45ebd9e": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "momentum",
+   "first": "2026-12-08 04:15",
+   "id": "a4b45ebd9e",
+   "last": "2026-12-08 04:15",
+   "name": "Momentum #380",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.5898,
+    "c": 20,
+    "n": 135,
+    "t": 4.049,
+    "tf": "4h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ret:8",
+      ">",
+      1.0
+     ],
+     [
+      "rng",
+      ">",
+      2.0
+     ],
+     [
+      "closepos",
+      ">",
+      0.75
+     ],
+     [
+      "volr:20",
+      ">",
+      1.5
+     ],
+     [
+      "adx:14",
+      ">",
+      25.0
+     ]
+    ],
+    "cooldown": 3,
+    "family": "momentum",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "name": "Momentum #380",
+    "origin": "search",
+    "stop": {
+     "k": 2.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "4h"
+    ],
+    "why": "momentum idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "momentum idea (guided random search)"
   },
   "a4bb7fe42f": {
    "c0": 7,
@@ -35491,7 +37331,7 @@
   },
   "a81a94ba5a": {
    "c0": 7,
-   "c1": 15,
+   "c1": 20,
    "ev": [
     [
      "2026-12-02 13:08",
@@ -35501,18 +37341,18 @@
    "family": "ribbon",
    "first": "2026-12-02 13:08",
    "id": "a81a94ba5a",
-   "last": "2026-12-05 20:42",
+   "last": "2026-12-08 04:15",
    "name": "Ribbon #530 × Ribbon #530 · fix56",
    "origin": "improve",
    "parent": "260158c3cf",
    "scr": {
-    "avg": 0.385,
-    "c": 15,
-    "n": 1835,
-    "t": 10.048,
+    "avg": 0.3851,
+    "c": 20,
+    "n": 1845,
+    "t": 10.085,
     "tf": "15m"
    },
-   "seen": 3,
+   "seen": 4,
    "slots": [],
    "spec": {
     "all": [
@@ -35657,7 +37497,7 @@
     "win": 38.972809667673715
    },
    "c0": 11,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-12-04 06:39",
@@ -35679,7 +37519,7 @@
    "family": "ribbon",
    "first": "2026-12-04 06:39",
    "id": "a9300f33a3",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "Ribbon #530 × Ribbon #530 · fix56",
    "origin": "improve",
    "parent": "e308ad4349",
@@ -35924,6 +37764,26 @@
      "tr": 0.018992006595061284,
      "ts": "2026-12-07 17:54",
      "win": 38.097966198796904
+    },
+    {
+     "avg": 0.07969301010968699,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 3500,
+     "pf": 1.1373661097083465,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.8333333333333334,
+     "t": 3.3227275111607955,
+     "te": 0.16193245973106596,
+     "tf": "15m",
+     "tr": 0.02486671036210099,
+     "ts": "2026-12-08 07:37",
+     "win": 45.51428571428571
     }
    ],
    "why": "ribbon idea (guided random search)"
@@ -37289,6 +39149,74 @@
    "tests": [],
    "why": "ribbon idea (guided random search)"
   },
+  "b0f711f2d8": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "squeeze",
+   "first": "2026-12-08 04:15",
+   "id": "b0f711f2d8",
+   "last": "2026-12-08 04:15",
+   "name": "Squeeze #398",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.059,
+    "c": 20,
+    "n": 4980,
+    "t": 2.744,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "atrp:14",
+      "<",
+      0.8
+     ],
+     [
+      "close",
+      ">",
+      "hh:20"
+     ],
+     [
+      "volr:20",
+      ">",
+      1.2
+     ],
+     [
+      "adx:14",
+      "<",
+      22.0
+     ]
+    ],
+    "cooldown": 3,
+    "family": "squeeze",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "name": "Squeeze #398",
+    "origin": "search",
+    "stop": {
+     "k": 1.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "squeeze idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "squeeze idea (guided random search)"
+  },
   "b111d05bdf": {
    "best": {
     "avg": 0.09329917715309431,
@@ -38493,6 +40421,80 @@
    "tests": [],
    "why": "ribbon idea (guided random search)"
   },
+  "b64f2e7942": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "pullback",
+   "first": "2026-12-08 04:15",
+   "id": "b64f2e7942",
+   "last": "2026-12-08 04:15",
+   "name": "Pullback #790",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.257,
+    "c": 20,
+    "n": 458,
+    "t": 3.524,
+    "tf": "1h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "close",
+      ">",
+      "ema:200"
+     ],
+     [
+      "ema:20",
+      ">",
+      "ema:200"
+     ],
+     [
+      "low",
+      "<",
+      "ema:20"
+     ],
+     [
+      "close",
+      ">",
+      "ema:20"
+     ],
+     [
+      "rsi:14",
+      "<",
+      50.0
+     ]
+    ],
+    "cooldown": 12,
+    "family": "pullback",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Pullback #790",
+    "origin": "search",
+    "stop": {
+     "k": 1.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "5m",
+     "1h"
+    ],
+    "why": "pullback idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "pullback idea (guided random search)"
+  },
   "b6fb156192": {
    "c0": 17,
    "c1": 17,
@@ -39387,6 +41389,72 @@
    "tests": [],
    "why": "ribbon idea (guided random search)"
   },
+  "bc160fe07e": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Crossover), derived from #6f0908e09d"
+    ]
+   ],
+   "family": "session",
+   "first": "2026-12-08 04:15",
+   "id": "bc160fe07e",
+   "last": "2026-12-08 04:15",
+   "name": "Session #522 × Session #522",
+   "origin": "crossover",
+   "parent": "6f0908e09d",
+   "scr": {
+    "avg": 0.4505,
+    "c": 20,
+    "n": 501,
+    "t": 6.096,
+    "tf": "4h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "hour",
+      ">=",
+      8.0
+     ],
+     [
+      "close",
+      ">",
+      "hh:10"
+     ],
+     [
+      "hour",
+      "<",
+      16.0
+     ]
+    ],
+    "cooldown": 6,
+    "created": "2026-11-30T02:26Z",
+    "family": "session",
+    "id": "RD7",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "move": "crossover",
+    "name": "Session #522 × Session #522",
+    "origin": "crossover",
+    "parent": "6f0908e09d",
+    "stop": {
+     "k": 1.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "4h"
+    ],
+    "why": "session idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "session idea (guided random search)"
+  },
   "bca0ae8e91": {
    "c0": 19,
    "c1": 19,
@@ -39761,6 +41829,84 @@
    "stage": "screened",
    "tests": [],
    "why": "Add volume and 1h trend filter to eliminate false EMA cross entries in low‑vol periods"
+  },
+  "bf94624077": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "breakout",
+   "first": "2026-12-08 04:15",
+   "id": "bf94624077",
+   "last": "2026-12-08 04:15",
+   "name": "Breakout #400",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.2716,
+    "c": 20,
+    "n": 3836,
+    "t": 10.667,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "close",
+      ">",
+      "hh:30"
+     ],
+     [
+      "volr:20",
+      ">",
+      1.6
+     ],
+     [
+      "close",
+      ">",
+      "ema:200"
+     ],
+     [
+      "closepos",
+      ">",
+      0.7
+     ],
+     [
+      "rng",
+      ">",
+      0.8
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ]
+    ],
+    "cooldown": 6,
+    "family": "breakout",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Breakout #400",
+    "origin": "search",
+    "stop": {
+     "k": 2.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "breakout idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "breakout idea (guided random search)"
   },
   "bfaa2593ae": {
    "c0": 7,
@@ -40932,6 +43078,76 @@
    "tests": [],
    "why": "Exploits 15m Bollinger Band lower extremes combined with severe RSI oversold conditions during 4h uptrends."
   },
+  "c429d650a0": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "momentum",
+   "first": "2026-12-08 04:15",
+   "id": "c429d650a0",
+   "last": "2026-12-08 04:15",
+   "name": "Momentum #650",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.4579,
+    "c": 20,
+    "n": 285,
+    "t": 5.203,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ret:5",
+      ">",
+      1.5
+     ],
+     [
+      "rng",
+      ">",
+      2.0
+     ],
+     [
+      "closepos",
+      ">",
+      0.75
+     ],
+     [
+      "volr:20",
+      ">",
+      1.5
+     ]
+    ],
+    "cooldown": 12,
+    "family": "momentum",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "name": "Momentum #650",
+    "origin": "search",
+    "stop": {
+     "buf": 0.3,
+     "kind": "swing",
+     "n": 12
+    },
+    "tfs": [
+     "5m",
+     "15m"
+    ],
+    "why": "momentum idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "momentum idea (guided random search)"
+  },
   "c4b62c5a41": {
    "c0": 18,
    "c1": 18,
@@ -41010,6 +43226,92 @@
    "stage": "screened",
    "tests": [],
    "why": "session idea (guided random search)"
+  },
+  "c4e3c9e90c": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto-improve), derived from #5945029ac8"
+    ]
+   ],
+   "family": "ribbon",
+   "first": "2026-12-08 04:15",
+   "id": "c4e3c9e90c",
+   "last": "2026-12-08 04:15",
+   "name": "Ribbon #530 · fix37",
+   "origin": "improve",
+   "parent": "5945029ac8",
+   "scr": {
+    "avg": 0.3964,
+    "c": 20,
+    "n": 1265,
+    "t": 8.58,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      34.3
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "body",
+      ">",
+      0.4
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T16:19Z",
+    "family": "ribbon",
+    "id": "RD5",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "tighten",
+    "name": "Ribbon #530 · fix37",
+    "origin": "improve",
+    "parent": "5945029ac8",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "ribbon idea (guided random search)"
   },
   "c5186779e4": {
    "c0": 10,
@@ -44344,6 +46646,83 @@
    "tests": [],
    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
   },
+  "d5aeebaa15": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Crossover), derived from #5945029ac8"
+    ]
+   ],
+   "family": "ribbon",
+   "first": "2026-12-08 04:15",
+   "id": "d5aeebaa15",
+   "last": "2026-12-08 04:15",
+   "name": "Ribbon #530 × Ribbon #906",
+   "origin": "crossover",
+   "parent": "5945029ac8",
+   "scr": {
+    "avg": 0.2697,
+    "c": 20,
+    "n": 2875,
+    "t": 8.995,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "body",
+      ">",
+      0.4
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T16:19Z",
+    "family": "ribbon",
+    "id": "RD5",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "crossover",
+    "name": "Ribbon #530 × Ribbon #906",
+    "origin": "crossover",
+    "parent": "5945029ac8",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "5m",
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "ribbon idea (guided random search)"
+  },
   "d5b53709f2": {
    "c0": 1,
    "c1": 1,
@@ -44418,6 +46797,76 @@
    "stage": "screened",
    "tests": [],
    "why": "wick idea (guided random search)"
+  },
+  "d5d2109600": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "volspike",
+   "first": "2026-12-08 04:15",
+   "id": "d5d2109600",
+   "last": "2026-12-08 04:15",
+   "name": "Volspike #145",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.2013,
+    "c": 20,
+    "n": 3341,
+    "t": 7.386,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "volr:20",
+      ">",
+      2.0
+     ],
+     [
+      "closepos",
+      ">",
+      0.7
+     ],
+     [
+      "body",
+      ">",
+      0.5
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 6,
+    "family": "volspike",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Volspike #145",
+    "origin": "search",
+    "stop": {
+     "buf": 0.4,
+     "kind": "candle"
+    },
+    "tfs": [
+     "5m",
+     "15m",
+     "4h"
+    ],
+    "why": "volspike idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "volspike idea (guided random search)"
   },
   "d6483acfd9": {
    "c0": 14,
@@ -44589,7 +47038,7 @@
     "win": 40.35219183214687
    },
    "c0": 4,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-11-30 20:22",
@@ -44622,12 +47071,16 @@
     [
      "2026-12-04 10:02",
      "lab verdict CAND → PASS"
+    ],
+    [
+     "2026-12-08 07:37",
+     "lab verdict PASS → CAND"
     ]
    ],
    "family": "ribbon",
    "first": "2026-11-30 20:22",
    "id": "d6be1b7785",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "Ribbon #530 · v3",
    "origin": "mutation",
    "parent": "5945029ac8",
@@ -44701,28 +47154,8 @@
     "why": "ribbon idea (guided random search)"
    },
    "stage": "lab",
-   "status": "PASS",
+   "status": "CAND",
    "tests": [
-    {
-     "avg": 0.11195777176984359,
-     "c": 10,
-     "dd": null,
-     "fails": [],
-     "gp": null,
-     "gt": null,
-     "lad": null,
-     "n": 2539,
-     "pf": 1.1759106712639071,
-     "st": "CAND",
-     "stk": null,
-     "sym": 0.782608695652174,
-     "t": 3.370512303122065,
-     "te": 0.1861267824332367,
-     "tf": "15m",
-     "tr": 0.06247929847108631,
-     "ts": "2026-12-03 19:42",
-     "win": 39.818826309570696
-    },
     {
      "avg": 0.12880371254560055,
      "c": 11,
@@ -44902,6 +47335,26 @@
      "tr": 0.08137963963580257,
      "ts": "2026-12-07 17:54",
      "win": 40.0462962962963
+    },
+    {
+     "avg": 0.10531922032577251,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 2669,
+     "pf": 1.1859549319023486,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.8695652173913043,
+     "t": 3.8444424449894914,
+     "te": 0.20256815984822188,
+     "tf": "15m",
+     "tr": 0.04044609889543154,
+     "ts": "2026-12-08 07:37",
+     "win": 46.197077557137504
     }
    ],
    "why": "ribbon idea (guided random search)"
@@ -45391,7 +47844,7 @@
     "win": 36.19759236197592
    },
    "c0": 4,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-11-30 20:22",
@@ -45413,7 +47866,7 @@
    "family": null,
    "first": "2026-11-30 20:22",
    "id": "da5bf10a1b",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "1h Consolidation Breakout × Ribbon #530 · fix34",
    "origin": "improve",
    "parent": "e727a57102",
@@ -45478,26 +47931,6 @@
    "stage": "lab",
    "status": "CAND",
    "tests": [
-    {
-     "avg": 0.11970708764972533,
-     "c": 10,
-     "dd": null,
-     "fails": [],
-     "gp": null,
-     "gt": null,
-     "lad": null,
-     "n": 2411,
-     "pf": 1.1802243017476113,
-     "st": "CAND",
-     "stk": null,
-     "sym": 0.7916666666666666,
-     "t": 3.301303489047588,
-     "te": 0.09773588039527098,
-     "tf": "1h",
-     "tr": 0.13436975362520837,
-     "ts": "2026-12-03 19:42",
-     "win": 36.16756532559104
-    },
     {
      "avg": 0.1212722025500784,
      "c": 11,
@@ -45677,6 +48110,26 @@
      "tr": 0.13820140450007376,
      "ts": "2026-12-07 17:54",
      "win": 36.0
+    },
+    {
+     "avg": 0.11865256118743617,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 2400,
+     "pf": 1.1782976743937503,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.7916666666666666,
+     "t": 3.259505794599611,
+     "te": 0.08661095567049895,
+     "tf": "1h",
+     "tr": 0.14001363153206098,
+     "ts": "2026-12-08 07:37",
+     "win": 36.041666666666664
     }
    ],
    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
@@ -46918,7 +49371,7 @@
     "win": 45.79465541490858
    },
    "c0": 9,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-12-03 05:39",
@@ -46940,7 +49393,7 @@
    "family": "ribbon",
    "first": "2026-12-03 05:39",
    "id": "e308ad4349",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "Ribbon #530 × Ribbon #530 · v6",
    "origin": "mutation",
    "parent": "260158c3cf",
@@ -47001,26 +49454,6 @@
    "stage": "lab",
    "status": "CAND",
    "tests": [
-    {
-     "avg": 0.0682107453373383,
-     "c": 10,
-     "dd": null,
-     "fails": [],
-     "gp": null,
-     "gt": null,
-     "lad": null,
-     "n": 3667,
-     "pf": 1.1016920391880531,
-     "st": "CAND",
-     "stk": null,
-     "sym": 0.8333333333333334,
-     "t": 2.420461271433152,
-     "te": 0.13394883600121307,
-     "tf": "15m",
-     "tr": 0.024375391244654515,
-     "ts": "2026-12-03 19:42",
-     "win": 37.87837469320971
-    },
     {
      "avg": 0.08217726941603651,
      "c": 11,
@@ -47200,6 +49633,26 @@
      "tr": 0.011698696167426284,
      "ts": "2026-12-07 17:54",
      "win": 37.9892987890735
+    },
+    {
+     "avg": 0.0763034179860471,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 3401,
+     "pf": 1.1143067358520806,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.9090909090909091,
+     "t": 2.6112830451165556,
+     "te": 0.16622443793428415,
+     "tf": "15m",
+     "tr": 0.016311992422541895,
+     "ts": "2026-12-08 07:37",
+     "win": 38.1652455160247
     }
    ],
    "why": "ribbon idea (guided random search)"
@@ -48663,7 +51116,7 @@
     "win": 35.59379217273954
    },
    "c0": 3,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-11-30 16:19",
@@ -48685,7 +51138,7 @@
    "family": null,
    "first": "2026-11-30 16:19",
    "id": "e727a57102",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "1h Consolidation Breakout × Ribbon #530",
    "origin": "crossover",
    "parent": "b111d05bdf",
@@ -48745,26 +51198,6 @@
    "stage": "lab",
    "status": "CAND",
    "tests": [
-    {
-     "avg": 0.05594689773683366,
-     "c": 10,
-     "dd": null,
-     "fails": [],
-     "gp": null,
-     "gt": null,
-     "lad": null,
-     "n": 3037,
-     "pf": 1.0840080399366645,
-     "st": "CAND",
-     "stk": null,
-     "sym": 0.8260869565217391,
-     "t": 1.9272455293895339,
-     "te": 0.07245576070987372,
-     "tf": "1h",
-     "tr": 0.04493796880585471,
-     "ts": "2026-12-03 19:42",
-     "win": 35.62726374711887
-    },
     {
      "avg": 0.057137245235429256,
      "c": 11,
@@ -48944,6 +51377,26 @@
      "tr": 0.03907458973447799,
      "ts": "2026-12-07 17:54",
      "win": 35.78011849901251
+    },
+    {
+     "avg": 0.060028010580433784,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 3039,
+     "pf": 1.0903372585904036,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.782608695652174,
+     "t": 2.0673281055153256,
+     "te": 0.09005650750529842,
+     "tf": "1h",
+     "tr": 0.03999803128222456,
+     "ts": "2026-12-08 07:37",
+     "win": 35.735439289239885
     }
    ],
    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
@@ -49311,6 +51764,87 @@
    "tests": [],
    "why": "Capitalizes on statistical z-score oversold extremes with strong bar close on 15m timeframe."
   },
+  "e939a2da41": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Mutation), derived from #56c8733644"
+    ]
+   ],
+   "family": "session",
+   "first": "2026-12-08 04:15",
+   "id": "e939a2da41",
+   "last": "2026-12-08 04:15",
+   "name": "Session #522 · v6",
+   "origin": "mutation",
+   "parent": "56c8733644",
+   "scr": {
+    "avg": 0.2466,
+    "c": 20,
+    "n": 617,
+    "t": 3.838,
+    "tf": "1h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "hour",
+      ">=",
+      8.8
+     ],
+     [
+      "hour",
+      "<",
+      16.0
+     ],
+     [
+      "close",
+      ">",
+      "hh:10"
+     ],
+     [
+      "volr:20",
+      ">",
+      1.5
+     ],
+     [
+      "adx:14",
+      ">",
+      12.6
+     ],
+     [
+      "htf:1d:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 6,
+    "created": "2026-11-30T16:19Z",
+    "family": "session",
+    "id": "RD7",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "move": "tweak",
+    "name": "Session #522 · v6",
+    "origin": "mutation",
+    "parent": "56c8733644",
+    "stop": {
+     "k": 1.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "session idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "session idea (guided random search)"
+  },
   "e93d6c783c": {
    "c0": 11,
    "c1": 11,
@@ -49531,6 +52065,85 @@
    "tests": [],
    "why": "ribbon idea (guided random search)"
   },
+  "ea608b1724": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "pullback",
+   "first": "2026-12-08 04:15",
+   "id": "ea608b1724",
+   "last": "2026-12-08 04:15",
+   "name": "Pullback #458",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.0905,
+    "c": 20,
+    "n": 439,
+    "t": 1.245,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "close",
+      ">",
+      "ema:200"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:200"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "rsi:14",
+      "<",
+      50.0
+     ],
+     [
+      "adx:14",
+      ">",
+      25.0
+     ]
+    ],
+    "cooldown": 12,
+    "family": "pullback",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Pullback #458",
+    "origin": "search",
+    "stop": {
+     "buf": 0.1,
+     "kind": "swing",
+     "n": 5
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "pullback idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "pullback idea (guided random search)"
+  },
   "eb235c384e": {
    "c0": 16,
    "c1": 16,
@@ -49685,6 +52298,69 @@
    "stage": "screened",
    "tests": [],
    "why": "Adds momentum confirmation via RSI and higher‑timeframe trend to the classic EMA ribbon."
+  },
+  "eb44bd3f37": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "cross",
+   "first": "2026-12-08 04:15",
+   "id": "eb44bd3f37",
+   "last": "2026-12-08 04:15",
+   "name": "Cross #307",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.2719,
+    "c": 20,
+    "n": 1496,
+    "t": 6.483,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      "x>",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      22.0
+     ],
+     [
+      "close",
+      ">",
+      "ema:100"
+     ]
+    ],
+    "cooldown": 12,
+    "family": "cross",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Cross #307",
+    "origin": "search",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "cross idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "cross idea (guided random search)"
   },
   "eb6ada1175": {
    "c0": 4,
@@ -51944,6 +54620,95 @@
    "tests": [],
    "why": "sweep idea (guided random search)"
   },
+  "f42b5c6ef8": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (AI fix · groq), derived from #1h Consolidation Breakout × Ribbon #530 · fix24"
+    ]
+   ],
+   "family": null,
+   "first": "2026-12-08 04:15",
+   "id": "f42b5c6ef8",
+   "last": "2026-12-08 04:15",
+   "name": "1h Consolidation Breakout × Ribbon #530 · fix24‑fix",
+   "origin": "ai-fix:groq",
+   "parent": "1h Consolidation Breakout × Ribbon #530 · fix24",
+   "scr": {
+    "avg": 0.4879,
+    "c": 20,
+    "n": 386,
+    "t": 5.823,
+    "tf": "1h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "close",
+      "x>",
+      "hh:24"
+     ],
+     [
+      "volr:14",
+      ">",
+      1.5
+     ],
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      20.0
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ],
+     [
+      "hour",
+      ">=",
+      8.0
+     ],
+     [
+      "hour",
+      "<",
+      16.0
+     ]
+    ],
+    "cooldown": 10,
+    "id": "",
+    "max_stop_atr": 3.5,
+    "min_risk_pct": 0.2,
+    "name": "1h Consolidation Breakout × Ribbon #530 · fix24‑fix",
+    "origin": "ai-fix:groq",
+    "parent": "1h Consolidation Breakout × Ribbon #530 · fix24",
+    "parent_name": "1h Consolidation Breakout × Ribbon #530 · fix24",
+    "stop": {
+     "k": 1.8,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "adds a 4h trend guard and trading‑hour window to curb split‑t losses and lift profit factor."
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "adds a 4h trend guard and trading‑hour window to curb split‑t losses and lift profit factor."
+  },
   "f44b5a3be6": {
    "c0": 4,
    "c1": 4,
@@ -52105,6 +54870,79 @@
    "stage": "screened",
    "tests": [],
    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+  },
+  "f5539a6738": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "wick",
+   "first": "2026-12-08 04:15",
+   "id": "f5539a6738",
+   "last": "2026-12-08 04:15",
+   "name": "Wick #388",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.1419,
+    "c": 20,
+    "n": 107,
+    "t": 0.902,
+    "tf": "4h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "low",
+      "<",
+      "ema:50"
+     ],
+     [
+      "close",
+      ">",
+      "ema:50"
+     ],
+     [
+      "lwick",
+      ">",
+      0.55
+     ],
+     [
+      "ema:50",
+      ">",
+      "ema:100"
+     ],
+     [
+      "htf:1d:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 12,
+    "family": "wick",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Wick #388",
+    "origin": "search",
+    "stop": {
+     "k": 2.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "4h"
+    ],
+    "why": "wick idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "wick idea (guided random search)"
   },
   "f57678a4ca": {
    "c0": 5,
@@ -52316,6 +55154,85 @@
    "tests": [],
    "why": "squeeze idea (guided random search)"
   },
+  "f64875accf": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "pullback",
+   "first": "2026-12-08 04:15",
+   "id": "f64875accf",
+   "last": "2026-12-08 04:15",
+   "name": "Pullback #458",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.0645,
+    "c": 20,
+    "n": 136,
+    "t": 0.504,
+    "tf": "1h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "close",
+      ">",
+      "ema:200"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:200"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "rsi:14",
+      "<",
+      50.0
+     ],
+     [
+      "adx:14",
+      ">",
+      25.0
+     ]
+    ],
+    "cooldown": 12,
+    "family": "pullback",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Pullback #458",
+    "origin": "search",
+    "stop": {
+     "buf": 0.1,
+     "kind": "swing",
+     "n": 5
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "pullback idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "pullback idea (guided random search)"
+  },
   "f6b2f48fa0": {
    "c0": 3,
    "c1": 3,
@@ -52464,6 +55381,80 @@
    "stage": "screened",
    "tests": [],
    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+  },
+  "f744d99ce9": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "sweep",
+   "first": "2026-12-08 04:15",
+   "id": "f744d99ce9",
+   "last": "2026-12-08 04:15",
+   "name": "Sweep #609",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.2683,
+    "c": 20,
+    "n": 650,
+    "t": 4.482,
+    "tf": "1h"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "low",
+      "<",
+      "ll:20"
+     ],
+     [
+      "close",
+      ">",
+      "ll:20"
+     ],
+     [
+      "lwick",
+      ">",
+      0.4
+     ],
+     [
+      "volr:20",
+      ">",
+      1.3
+     ],
+     [
+      "htf:1d:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 12,
+    "family": "sweep",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "name": "Sweep #609",
+    "origin": "search",
+    "stop": {
+     "buf": 0.1,
+     "kind": "swing",
+     "n": 5
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "sweep idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "sweep idea (guided random search)"
   },
   "f789c78e5f": {
    "c0": 8,
@@ -52775,7 +55766,7 @@
   },
   "f9161be0bf": {
    "c0": 10,
-   "c1": 12,
+   "c1": 20,
    "ev": [
     [
      "2026-12-03 16:17",
@@ -52785,18 +55776,18 @@
    "family": null,
    "first": "2026-12-03 16:17",
    "id": "f9161be0bf",
-   "last": "2026-12-04 15:38",
+   "last": "2026-12-08 04:15",
    "name": "1h Consolidation Breakout × Ribbon #530 · fix98",
    "origin": "improve",
    "parent": "4e1d27b1e0",
    "scr": {
-    "avg": 0.482,
-    "c": 12,
-    "n": 950,
-    "t": 8.814,
+    "avg": 0.453,
+    "c": 20,
+    "n": 960,
+    "t": 8.351,
     "tf": "1h"
    },
-   "seen": 2,
+   "seen": 3,
    "slots": [],
    "spec": {
     "all": [
@@ -54404,6 +57395,79 @@
    "tests": [],
    "why": "ribbon idea (guided random search)"
   },
+  "ff90f97155": {
+   "c0": 20,
+   "c1": 20,
+   "ev": [
+    [
+     "2026-12-08 04:15",
+     "discovered (Auto search)"
+    ]
+   ],
+   "family": "inside",
+   "first": "2026-12-08 04:15",
+   "id": "ff90f97155",
+   "last": "2026-12-08 04:15",
+   "name": "Inside #946",
+   "origin": "search",
+   "parent": null,
+   "scr": {
+    "avg": 0.252,
+    "c": 20,
+    "n": 1753,
+    "t": 6.495,
+    "tf": "15m"
+   },
+   "seen": 1,
+   "slots": [],
+   "spec": {
+    "all": [
+     [
+      "inside",
+      "==",
+      1.0
+     ],
+     [
+      "close",
+      ">",
+      "ema:50"
+     ],
+     [
+      "slope:34",
+      ">",
+      0.05
+     ],
+     [
+      "rng",
+      ">",
+      0.8
+     ],
+     [
+      "htf:4h:trend",
+      "==",
+      1.0
+     ]
+    ],
+    "cooldown": 12,
+    "family": "inside",
+    "id": "",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.2,
+    "name": "Inside #946",
+    "origin": "search",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "inside idea (guided random search)"
+   },
+   "stage": "screened",
+   "tests": [],
+   "why": "inside idea (guided random search)"
+  },
   "ffda226625": {
    "best": {
     "avg": 0.0963111208046495,
@@ -54426,7 +57490,7 @@
     "win": 36.47506339814032
    },
    "c0": 3,
-   "c1": 19,
+   "c1": 20,
    "ev": [
     [
      "2026-11-30 16:19",
@@ -54448,7 +57512,7 @@
    "family": null,
    "first": "2026-11-30 16:19",
    "id": "ffda226625",
-   "last": "2026-12-07 17:54",
+   "last": "2026-12-08 07:37",
    "name": "1h Consolidation Breakout · v4",
    "origin": "mutation",
    "parent": "b111d05bdf",
@@ -54503,26 +57567,6 @@
    "stage": "lab",
    "status": "CAND",
    "tests": [
-    {
-     "avg": 0.08425119534153282,
-     "c": 10,
-     "dd": null,
-     "fails": [],
-     "gp": null,
-     "gt": null,
-     "lad": null,
-     "n": 2368,
-     "pf": 1.1257634969438102,
-     "st": "CAND",
-     "stk": null,
-     "sym": 0.6363636363636364,
-     "t": 2.3401357011224757,
-     "te": 0.12079031058531321,
-     "tf": "1h",
-     "tr": 0.05985747615061462,
-     "ts": "2026-12-03 19:42",
-     "win": 35.26182432432432
-    },
     {
      "avg": 0.08615303156232763,
      "c": 11,
@@ -54702,10 +57746,30 @@
      "tr": 0.06021453655442781,
      "ts": "2026-12-07 17:54",
      "win": 35.361216730038024
+    },
+    {
+     "avg": 0.08982160943571728,
+     "c": 20,
+     "dd": null,
+     "fails": [],
+     "gp": null,
+     "gt": null,
+     "lad": null,
+     "n": 2367,
+     "pf": 1.134300735408513,
+     "st": "CAND",
+     "stk": null,
+     "sym": 0.6363636363636364,
+     "t": 2.49056462196666,
+     "te": 0.13146092999048964,
+     "tf": "1h",
+     "tr": 0.06205228791080921,
+     "ts": "2026-12-08 07:37",
+     "win": 35.4034643008027
     }
    ],
    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
   }
  },
- "updated": "2026-12-07 17:54"
+ "updated": "2026-12-08 07:37"
 }
