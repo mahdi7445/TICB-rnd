@@ -1,6 +1,6 @@
 {
- "cycle": 21,
- "set": "2026-12-08T16:14Z",
+ "cycle": 22,
+ "set": "2026-12-08T20:56Z",
  "slots": {
   "RD1": {
    "cycle0": 9,
@@ -582,6 +582,64 @@
     "why": "session idea (guided random search)"
    },
    "spec_id": "56c8733644"
+  },
+  "RD8": {
+   "cycle0": 22,
+   "prescreen": {
+    "avg": 0.3523,
+    "n": 2435,
+    "t": 10.464,
+    "tf": "15m"
+   },
+   "set": "2026-12-08T20:56Z",
+   "spec": {
+    "all": [
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      28.6
+     ],
+     [
+      "atrp:14",
+      "<",
+      1.2
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-12-08T20:56Z",
+    "family": "ribbon",
+    "id": "RD8",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "tighten",
+    "name": "Ribbon #530 × Ribbon #530 · fix30",
+    "origin": "improve",
+    "parent": "a9300f33a3",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "fe4629cbcf"
   },
   "RD9": {
    "cycle0": 4,
