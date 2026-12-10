@@ -1,24 +1,30 @@
 {
  "ai": {
   "analysis": [
-   "[Google Gemini] Breakout strategies on 15m and 1h timeframes suffer low win rates (<40%) when firing into HTF resistance without higher-timeframe trend alignment.",
-   "[Google Gemini] Volatility compression precedes high-reward breakouts; requiring low ATR percentage (atrp) prior to a Donchian channel cross significantly reduces false breakouts.",
-   "[Google Gemini] Using ATR stops without HTF trend confirmation gets chopped in range-bound regimes, whereas coupling swing stops with HTF trend filters improves win rate and profit factor.",
-   "[Google Gemini] Volume confirmation (volr > 1.4) on breakout candles filters out low-liquidity slippage traps on 5m and 15m timeframes.",
-   "[Groq (free tier)] Many ribbon‑based entries get stopped early (split/t) because the ATR stop is too tight for volatile 15m bars.",
-   "[Groq (free tier)] Low profit factor stems from frequent small stops that are eaten by fees; a larger stop or swing‑stop can preserve R‑multiple ladders.",
-   "[Groq (free tier)] Counter‑trend signals appear when higher‑timeframe trend is ignored, causing losses in choppy periods; adding HTF trend filters reduces these.",
-   "[Groq (free tier)] Entries without a volume filter often fire on thin candles, leading to false breakouts.",
-   "[Groq (free tier)] Many losses stem from tiny ATR stops that get eaten by fees; increasing stop size or using swing stops can preserve edge.",
-   "[Groq (free tier)] Signals often fire in low‑volume periods or during session edges, leading to choppy moves; adding volume and hour filters reduces this noise.",
-   "[Groq (free tier)] Current ribbon‑based trends are prone to counter‑trend entries when price is already exhausted; incorporating explicit mean‑reversion indicators (RSI, Bollinger) helps catch reversals."
+   "[Groq (free tier)] Many ribbon‑based signals fire on low‑timeframe EMA crossovers without higher‑timeframe trend confirmation, leading to split‑t and low profit‑factor trades.",
+   "[Groq (free tier)] Breakout rules often lack a volume or ATR volatility filter, so they trigger on thin candles that get eaten by fees.",
+   "[Groq (free tier)] Stops are frequently set too wide (high ATR multiplier) or too tight (tiny stops) causing premature exits or fee erosion.",
+   "[Groq (free tier)] Signals concentrate in low‑volume UTC hours, increasing slippage and false entries."
   ],
-  "at": 1796830732.423846,
+  "at": 1796883841.383087,
   "audit": {
-   "actions": [],
-   "by": "",
-   "calls": {},
-   "issues": []
+   "actions": [
+    "Replenish API quotas/credits for Claude, OpenAI, DeepSeek, Grok, and Groq",
+    "Investigate and resolve OpenRouter API errors",
+    "Implement automated failover routing to route queries to operational LLM providers",
+    "Set up usage monitoring and threshold alerts for all API provider quotas",
+    "Verify data pipeline to restore trade reporting and bot telemetry"
+   ],
+   "by": "gemini",
+   "calls": {
+    "gemini": 1
+   },
+   "issues": [
+    "[Google Gemini] Severe API quota exhaustion across 5 research team models (Claude, OpenAI, DeepSeek, Grok, Groq)",
+    "[Google Gemini] OpenRouter API error causing service disruption",
+    "[Google Gemini] Single point of failure with only Gemini currently operational",
+    "[Google Gemini] Missing trade performance diagnostics and bot data (overall and bots null)"
+   ]
   },
   "error": "",
   "key_seen": true,
@@ -26,47 +32,38 @@
   "model": "claude-sonnet-5-5",
   "providers": {
    "claude": {
-    "error": "HTTP 400 — درخواست/اعتبار حساب مشکل دارد (مثلاً اعتبار تمام شده یا نام مدل نادرست) — Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.",
-    "kind": "credit",
-    "model": "claude-sonnet-5-5",
-    "n": 0,
-    "used": false
+    "skipped": "cooldown",
+    "wait_s": 33181,
+    "why": "⏳ اعتبار/سهمیه تمام شده — تلاش بعدی تا 9h13m دیگر"
    },
    "deepseek": {
-    "error": "HTTP 402 — اعتبار حساب تمام شده — Insufficient Balance (request_id: e74d08d5-6455-4f1e-856c-c0b825e760ed)",
-    "kind": "credit",
-    "model": "deepseek-chat",
-    "n": 0,
-    "used": false
+    "skipped": "cooldown",
+    "wait_s": 33182,
+    "why": "⏳ اعتبار/سهمیه تمام شده — تلاش بعدی تا 9h13m دیگر"
    },
    "gemini": {
-    "error": "",
-    "kind": "",
+    "error": "reply was not valid JSON",
+    "kind": "format",
     "model": "gemini-3.6-flash",
-    "n": 10,
-    "used": true
-   },
-   "grok": {
-    "error": "HTTP 403 — کلید اجازه‌ی این مدل/عملیات را ندارد یا اعتبار ندارد — Your newly created team doesn't have any credits or licenses yet. You can purchase those on https://console.x.ai/team/609d7202-5f07-4799-95b",
-    "kind": "credit",
-    "model": "grok-4",
     "n": 0,
     "used": false
+   },
+   "grok": {
+    "skipped": "cooldown",
+    "wait_s": 33181,
+    "why": "⏳ اعتبار/سهمیه تمام شده — تلاش بعدی تا 9h13m دیگر"
    },
    "groq": {
     "error": "",
     "kind": "",
     "model": "llama-3.3-70b-versatile",
-    "n": 5,
+    "n": 7,
     "used": true
    },
    "openai": {
-    "covered_by": "groq",
-    "error": "HTTP 429 — سقف نرخ/اعتبار پر شده — You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
-    "kind": "credit",
-    "model": "gpt-4.1",
-    "n": 0,
-    "used": false
+    "skipped": "cooldown",
+    "wait_s": 33182,
+    "why": "⏳ اعتبار/سهمیه تمام شده — تلاش بعدی تا 9h13m دیگر"
    },
    "openrouter": {
     "error": "empty reply",
@@ -80,18 +77,14 @@
   "wait_s": 0
  },
  "ai_calls_by": {
-  "2026-12-09": {
-   "claude": 1,
-   "deepseek": 1,
-   "gemini": 4,
-   "grok": 1,
-   "groq": 5,
-   "openai": 1,
-   "openrouter": 2
+  "2026-12-10": {
+   "gemini": 2,
+   "groq": 2,
+   "openrouter": 1
   }
  },
  "ai_calls_today": {
-  "2026-12-09": 15
+  "2026-12-10": 5
  },
  "ai_health": {
   "claude": {
@@ -109,12 +102,12 @@
    "until": 1796914752.3820949
   },
   "gemini": {
-   "fails": 1,
-   "kind": "transient",
-   "last_err": "HTTP 503 — This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "fails": 0,
+   "kind": "",
+   "last_err": "",
    "last_fail": 1796828461.3163743,
-   "last_ok": 1796828405.789614,
-   "until": 1796828761.3163743
+   "last_ok": 1796881601.5722957,
+   "until": 0
   },
   "grok": {
    "fails": 11,
@@ -125,11 +118,11 @@
   },
   "groq": {
    "fails": 1,
-   "kind": "other",
-   "last_err": "HTTP 413 — Request too large for model `openai/gpt-oss-120b` in organization `org_01m7ctfceyeh8rfss3gs9sqvzf` service tier `on_demand` on tokens per mi",
-   "last_fail": 1796828471.627745,
-   "last_ok": 1796828468.2117965,
-   "until": 1796830271.627745
+   "kind": "credit",
+   "last_err": "HTTP 429 — سقف نرخ/اعتبار پر شده — Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7ctfceyeh8rfss3gs9sqvzf` service tier `on_demand` ",
+   "last_fail": 1796881597.349258,
+   "last_ok": 1796881577.0760443,
+   "until": 1796885197.349258
   },
   "openai": {
    "fails": 11,
@@ -139,77 +132,43 @@
    "until": 1796914752.629076
   },
   "openrouter": {
-   "fails": 23,
+   "fails": 24,
    "kind": "other",
    "last_err": "empty reply",
-   "last_fail": 1796828421.7892046,
-   "until": 1796835621.7892046
+   "last_fail": 1796881577.1931412,
+   "until": 1796888777.1931412
   }
  },
  "ai_hints": [
   {
-   "desc": "[gemini] Reduce cooldown on lower timeframe consolidation breakouts to capture rapid trend continuations.",
-   "key": "mx_CONSOL_cd",
+   "desc": "[groq] limit daily signals to keep signal‑to‑noise reasonable on low timeframes",
+   "key": "mx_ticb_day",
    "section": "sgnl",
    "value": 6
   },
   {
-   "desc": "[gemini] Prevent fee-eaten tiny stops on 5m and 15m breakout strategies.",
-   "key": "nat_min_stop_pct",
-   "section": "ticb",
-   "value": 0.25
-  },
-  {
-   "desc": "[groq] Longer cooldown on low‑TF strategies reduces overtrading and split‑t occurrences.",
-   "key": "mx_signal_cd",
+   "desc": "[groq] increase cooldown after a signal to avoid split‑t rapid re‑entries",
+   "key": "mx_ticb_cd",
    "section": "sgnl",
-   "value": 6
+   "value": 5
   },
   {
-   "desc": "[groq] Cap max ATR stop to keep risk reasonable while still allowing enough room for volatility.",
-   "key": "mx_signal_maxstop",
-   "section": "sgnl",
-   "value": 3.5
-  },
-  {
-   "desc": "[groq] Standardize cooldown to 6 bars for 5‑15m strategies to prevent over‑trading and reduce signal clustering.",
-   "key": "mx_sgnl_cd",
-   "section": "sgnl",
-   "value": 6
-  },
-  {
-   "desc": "[groq] Cap ATR stop multiplier at 3.0 for low timeframes to avoid excessive risk while still protecting against volatility spikes.",
+   "desc": "[groq] tighten maximum ATR stop multiplier to protect against fee‑eaten tiny stops",
    "key": "mx_ticb_maxstop",
-   "section": "ticb",
-   "value": 3.0
-  },
-  {
-   "desc": "[groq] Target at least 8 signals per day across all symbols to maintain activity without diluting quality.",
-   "key": "mx_sgnl_day",
    "section": "sgnl",
-   "value": 8
+   "value": 2.5
   }
  ],
  "archive": [
   {
    "fails": [],
-   "score": 6.6174354274382114,
+   "score": 6.531152313863761,
    "spec": {
     "all": [
-     [
-      "ema:9",
-      ">",
-      "ema:21"
-     ],
      [
       "ema:21",
       ">",
       "ema:50"
-     ],
-     [
-      "low",
-      "<",
-      "ema:21"
      ],
      [
       "close",
@@ -217,31 +176,26 @@
       "ema:21"
      ],
      [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
       "adx:14",
       ">",
       28.6
-     ],
-     [
-      "atrp:14",
-      ">",
-      0.25
-     ],
-     [
-      "body",
-      ">",
-      0.4
      ]
     ],
     "cooldown": 3,
-    "created": "2026-11-30T20:22Z",
+    "created": "2026-12-01T07:35Z",
     "family": "ribbon",
-    "id": "RD2",
+    "id": "RD11",
     "max_stop_atr": 4.0,
     "min_risk_pct": 0.3,
-    "move": "swap_stop",
-    "name": "Ribbon #530 · v3",
-    "origin": "mutation",
-    "parent": "5945029ac8",
+    "move": "crossover",
+    "name": "Ribbon #530 × Ribbon #530",
+    "origin": "crossover",
+    "parent": "8aff081aaa",
     "stop": {
      "k": 3.0,
      "kind": "atr"
@@ -251,12 +205,12 @@
     ],
     "why": "ribbon idea (guided random search)"
    },
-   "spec_id": "d6be1b7785",
+   "spec_id": "260158c3cf",
    "status": "CAND"
   },
   {
    "fails": [],
-   "score": 6.493380183771567,
+   "score": 6.504387728162986,
    "spec": {
     "all": [
      [
@@ -314,108 +268,7 @@
   },
   {
    "fails": [],
-   "score": 6.414796540851179,
-   "spec": {
-    "all": [
-     [
-      "ema:21",
-      ">",
-      "ema:50"
-     ],
-     [
-      "close",
-      ">",
-      "ema:21"
-     ],
-     [
-      "low",
-      "<",
-      "ema:21"
-     ],
-     [
-      "adx:14",
-      ">",
-      28.6
-     ]
-    ],
-    "cooldown": 3,
-    "created": "2026-12-01T07:35Z",
-    "family": "ribbon",
-    "id": "RD11",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.3,
-    "move": "crossover",
-    "name": "Ribbon #530 × Ribbon #530",
-    "origin": "crossover",
-    "parent": "8aff081aaa",
-    "stop": {
-     "k": 3.0,
-     "kind": "atr"
-    },
-    "tfs": [
-     "15m"
-    ],
-    "why": "ribbon idea (guided random search)"
-   },
-   "spec_id": "260158c3cf",
-   "status": "CAND"
-  },
-  {
-   "fails": [],
-   "score": 6.361378058078261,
-   "spec": {
-    "all": [
-     [
-      "ema:21",
-      ">",
-      "ema:50"
-     ],
-     [
-      "close",
-      ">",
-      "ema:21"
-     ],
-     [
-      "low",
-      "<",
-      "ema:21"
-     ],
-     [
-      "adx:14",
-      ">",
-      28.6
-     ],
-     [
-      "atrp:14",
-      "<",
-      1.5
-     ]
-    ],
-    "cooldown": 3,
-    "created": "2026-12-04T06:39Z",
-    "family": "ribbon",
-    "id": "RD3",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.3,
-    "move": "regime",
-    "name": "Ribbon #530 × Ribbon #530 · fix56",
-    "origin": "improve",
-    "parent": "e308ad4349",
-    "stop": {
-     "k": 2.5,
-     "kind": "atr"
-    },
-    "tfs": [
-     "15m"
-    ],
-    "why": "ribbon idea (guided random search)"
-   },
-   "spec_id": "a9300f33a3",
-   "status": "CAND"
-  },
-  {
-   "fails": [],
-   "score": 6.356488752180539,
+   "score": 6.467134501567324,
    "spec": {
     "all": [
      [
@@ -478,7 +331,60 @@
   },
   {
    "fails": [],
-   "score": 6.312333455690688,
+   "score": 6.4191816786155576,
+   "spec": {
+    "all": [
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      28.6
+     ],
+     [
+      "atrp:14",
+      "<",
+      1.5
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-12-04T06:39Z",
+    "family": "ribbon",
+    "id": "RD3",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "regime",
+    "name": "Ribbon #530 × Ribbon #530 · fix56",
+    "origin": "improve",
+    "parent": "e308ad4349",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "a9300f33a3",
+   "status": "CAND"
+  },
+  {
+   "fails": [],
+   "score": 6.334069390244213,
    "spec": {
     "all": [
      [
@@ -531,7 +437,70 @@
   },
   {
    "fails": [],
-   "score": 6.297372265161059,
+   "score": 6.281468511249392,
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      28.6
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "body",
+      ">",
+      0.4
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-11-30T20:22Z",
+    "family": "ribbon",
+    "id": "RD2",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "swap_stop",
+    "name": "Ribbon #530 · v3",
+    "origin": "mutation",
+    "parent": "5945029ac8",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "d6be1b7785",
+   "status": "CAND"
+  },
+  {
+   "fails": [],
+   "score": 6.244240002511255,
    "spec": {
     "all": [
      [
@@ -583,7 +552,7 @@
   },
   {
    "fails": [],
-   "score": 6.258077685314119,
+   "score": 6.210134606537935,
    "spec": {
     "all": [
      [
@@ -827,7 +796,7 @@
   },
   {
    "fails": [],
-   "score": 5.780119229907152,
+   "score": 5.774087472718833,
    "spec": {
     "all": [
      [
@@ -1023,11 +992,15 @@
   }
  ],
  "crossed": 4,
- "cycle": 23,
+ "cycle": 24,
  "discovery": {
-  "evicted": [],
+  "evicted": [
+   "RD4",
+   "RD6",
+   "RD1"
+  ],
   "explore": false,
-  "free": 0,
+  "free": 3,
   "min_free": 3,
   "slots": 12
  },
@@ -1055,104 +1028,8 @@
   "t": 1.8,
   "win": 40.0
  },
- "generated": "2026-12-09 19:09 UTC",
+ "generated": "2026-12-10 09:48 UTC",
  "history": [
-  {
-   "family": "ribbon",
-   "n": 3851,
-   "name": "Ribbon #603",
-   "origin": "search",
-   "t": 9.021,
-   "tf": "15m"
-  },
-  {
-   "family": "ribbon",
-   "n": 1969,
-   "name": "Ribbon #530 × Ribbon #530 · fix99",
-   "origin": "improve",
-   "t": 8.763,
-   "tf": "15m"
-  },
-  {
-   "family": "ribbon",
-   "n": 2481,
-   "name": "Ribbon #530 × Ribbon #530 · v6",
-   "origin": "mutation",
-   "t": 11.053,
-   "tf": "15m"
-  },
-  {
-   "family": "breakout",
-   "n": 3836,
-   "name": "Breakout #400",
-   "origin": "search",
-   "t": 10.667,
-   "tf": "15m"
-  },
-  {
-   "family": "ribbon",
-   "n": 1845,
-   "name": "Ribbon #530 × Ribbon #530 · fix34",
-   "origin": "improve",
-   "t": 10.085,
-   "tf": "15m"
-  },
-  {
-   "family": "breakout",
-   "n": 3121,
-   "name": "Breakout #881",
-   "origin": "search",
-   "t": 9.749,
-   "tf": "15m"
-  },
-  {
-   "family": "ribbon",
-   "n": 2058,
-   "name": "Ribbon #530 · v7",
-   "origin": "mutation",
-   "t": 9.438,
-   "tf": "15m"
-  },
-  {
-   "family": "ribbon",
-   "n": 2403,
-   "name": "Ribbon #530 × Ribbon #530",
-   "origin": "crossover",
-   "t": 9.249,
-   "tf": "15m"
-  },
-  {
-   "family": "ribbon",
-   "n": 1776,
-   "name": "Ribbon #530 × Ribbon #530 · fix67",
-   "origin": "improve",
-   "t": 9.152,
-   "tf": "15m"
-  },
-  {
-   "family": "ribbon",
-   "n": 2875,
-   "name": "Ribbon #530 × Ribbon #906",
-   "origin": "crossover",
-   "t": 8.995,
-   "tf": "15m"
-  },
-  {
-   "family": "ribbon",
-   "n": 6201,
-   "name": "Ribbon #363",
-   "origin": "search",
-   "t": 8.718,
-   "tf": "15m"
-  },
-  {
-   "family": "ribbon",
-   "n": 1971,
-   "name": "Ribbon #530 × Ribbon #530 · fix8",
-   "origin": "improve",
-   "t": 8.608,
-   "tf": "15m"
-  },
   {
    "family": "ribbon",
    "n": 1265,
@@ -1456,37 +1333,133 @@
    "origin": "improve",
    "t": 8.474,
    "tf": "15m"
+  },
+  {
+   "family": "ribbon",
+   "n": 9614,
+   "name": "Ribbon #530 × Session #522",
+   "origin": "crossover",
+   "t": 12.49,
+   "tf": "15m"
+  },
+  {
+   "family": "ribbon",
+   "n": 3899,
+   "name": "Ribbon #530 × Ribbon #530",
+   "origin": "crossover",
+   "t": 11.579,
+   "tf": "15m"
+  },
+  {
+   "family": "ribbon",
+   "n": 2666,
+   "name": "Ribbon #530 × Ribbon #530 · v5",
+   "origin": "mutation",
+   "t": 11.401,
+   "tf": "15m"
+  },
+  {
+   "family": "ribbon",
+   "n": 2501,
+   "name": "Ribbon #530 × Ribbon #530 · v3",
+   "origin": "mutation",
+   "t": 10.577,
+   "tf": "15m"
+  },
+  {
+   "family": "ribbon",
+   "n": 2685,
+   "name": "Ribbon #530 × Ribbon #530",
+   "origin": "crossover",
+   "t": 10.209,
+   "tf": "15m"
+  },
+  {
+   "family": "ribbon",
+   "n": 1846,
+   "name": "Ribbon #530 × Ribbon #530 · fix62",
+   "origin": "improve",
+   "t": 9.956,
+   "tf": "15m"
+  },
+  {
+   "family": "ribbon",
+   "n": 2054,
+   "name": "Ribbon #530 × Ribbon #530 · fix42",
+   "origin": "improve",
+   "t": 9.537,
+   "tf": "15m"
+  },
+  {
+   "family": "ribbon",
+   "n": 1782,
+   "name": "Ribbon #530 × Ribbon #530 · fix78",
+   "origin": "improve",
+   "t": 9.114,
+   "tf": "15m"
+  },
+  {
+   "family": "momentum",
+   "n": 2366,
+   "name": "Momentum #239",
+   "origin": "search",
+   "t": 9.054,
+   "tf": "15m"
+  },
+  {
+   "family": null,
+   "n": 1077,
+   "name": "1h Consolidation Breakout × Ribbon #530 · fix13",
+   "origin": "improve",
+   "t": 8.922,
+   "tf": "1h"
+  },
+  {
+   "family": "ribbon",
+   "n": 1974,
+   "name": "Ribbon #530 × Ribbon #530 · fix25",
+   "origin": "improve",
+   "t": 8.766,
+   "tf": "15m"
+  },
+  {
+   "family": "volspike",
+   "n": 2142,
+   "name": "Volspike #808",
+   "origin": "search",
+   "t": 8.496,
+   "tf": "15m"
   }
  ],
  "improved": 12,
  "move_stats": {
   "add_filter": {
-   "good": 42,
-   "n": 44
+   "good": 44,
+   "n": 46
   },
   "cooldown": {
    "good": 0,
    "n": 1
   },
   "crossover": {
-   "good": 40,
-   "n": 45
+   "good": 41,
+   "n": 48
   },
   "drop": {
    "good": 24,
    "n": 26
   },
   "regime": {
-   "good": 68,
-   "n": 70
+   "good": 71,
+   "n": 73
   },
   "swap_stop": {
-   "good": 35,
-   "n": 35
+   "good": 36,
+   "n": 36
   },
   "tighten": {
-   "good": 23,
-   "n": 24
+   "good": 25,
+   "n": 26
   },
   "tweak": {
    "good": 0,
@@ -1497,238 +1470,8 @@
    "n": 1
   }
  },
- "prescreened": 39,
+ "prescreened": 37,
  "rejected": [
-  {
-   "avg_r": 0.05209213678196731,
-   "best_ladder": "Q3",
-   "cycle": 1,
-   "dd_pct": 169.16,
-   "fails": [
-    "win",
-    "pf_min",
-    "dd",
-    "streak",
-    "gwin",
-    "gpf",
-    "gtrend"
-   ],
-   "family": "rsi2",
-   "iso": "2026-11-30T01:53Z",
-   "n": 4358,
-   "name": "Rsi2 #862",
-   "origin": "search",
-   "pf": 1.0789288996180249,
-   "reasons": [
-    "split/t",
-    "PF",
-    "win",
-    "criteria: Win rate % 37.77 (need ≥ 40); Profit factor 1.079 (need ≥ 1.2); Max drawdown % 169.161 (need ≤ 7); Max losing streak 36 (need < 8)"
-   ],
-   "slot": "RD3",
-   "spec": {
-    "all": [
-     [
-      "rsi:2",
-      "<",
-      15.0
-     ],
-     [
-      "close",
-      ">",
-      "sma:200"
-     ],
-     [
-      "close",
-      "<",
-      "ema:5"
-     ],
-     [
-      "atrp:14",
-      ">",
-      0.25
-     ],
-     [
-      "volr:20",
-      ">",
-      1.2
-     ]
-    ],
-    "cooldown": 3,
-    "created": "2026-11-29T22:30Z",
-    "family": "rsi2",
-    "id": "RD3",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.5,
-    "name": "Rsi2 #862",
-    "origin": "search",
-    "stop": {
-     "k": 3.0,
-     "kind": "atr"
-    },
-    "tfs": [
-     "15m"
-    ],
-    "why": "rsi2 idea (guided random search)"
-   },
-   "spec_id": "cb957ee764",
-   "streak": 36,
-   "t": 2.090504892632778,
-   "tf": "15m",
-   "win": 37.7696190913263
-  },
-  {
-   "avg_r": 0.0577462685868285,
-   "best_ladder": "Q3",
-   "cycle": 1,
-   "dd_pct": 134.39,
-   "fails": [
-    "win",
-    "pf_min",
-    "dd",
-    "streak",
-    "t",
-    "gwin",
-    "gpf",
-    "gtrend"
-   ],
-   "family": "momentum",
-   "iso": "2026-11-30T01:53Z",
-   "n": 2649,
-   "name": "Momentum #765",
-   "origin": "search",
-   "pf": 1.0854187487459723,
-   "reasons": [
-    "split/t",
-    "PF",
-    "win",
-    "criteria: Win rate % 35.296 (need ≥ 40); Profit factor 1.085 (need ≥ 1.2); Max drawdown % 134.386 (need ≤ 7); Max losing streak 45 (need < 8); |t| strength 1.735 (need ≥ 1.8)"
-   ],
-   "slot": "RD4",
-   "spec": {
-    "all": [
-     [
-      "ret:5",
-      ">",
-      1.5
-     ],
-     [
-      "rng",
-      ">",
-      1.2
-     ],
-     [
-      "closepos",
-      ">",
-      0.75
-     ],
-     [
-      "volr:20",
-      ">",
-      1.2
-     ]
-    ],
-    "cooldown": 3,
-    "created": "2026-11-29T22:30Z",
-    "family": "momentum",
-    "id": "RD4",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.2,
-    "name": "Momentum #765",
-    "origin": "search",
-    "stop": {
-     "buf": 0.1,
-     "kind": "candle"
-    },
-    "tfs": [
-     "15m"
-    ],
-    "why": "momentum idea (guided random search)"
-   },
-   "spec_id": "4e9d4739c1",
-   "streak": 45,
-   "t": 1.735234617888803,
-   "tf": "15m",
-   "win": 35.29633824084561
-  },
-  {
-   "avg_r": 0.020385729554986697,
-   "best_ladder": "H3",
-   "cycle": 1,
-   "dd_pct": 145.18,
-   "fails": [
-    "pf_min",
-    "dd",
-    "streak",
-    "avg",
-    "t",
-    "split",
-    "gwin",
-    "gpf"
-   ],
-   "family": null,
-   "iso": "2026-11-30T01:53Z",
-   "n": 4692,
-   "name": "ATRTrendPull",
-   "origin": "ai:groq",
-   "pf": 1.0337763531050692,
-   "reasons": [
-    "split/t",
-    "PF",
-    "win",
-    "criteria: Profit factor 1.034 (need ≥ 1.2); Max drawdown % 145.18 (need ≤ 7); Max losing streak 26 (need < 8); Net R / trade 0.02 (need ≥ 0.05); |t| strength 0.987 (need ≥ 1.8); Worst half (train/test) -0.014 (need > 0)"
-   ],
-   "slot": "RD5",
-   "spec": {
-    "all": [
-     [
-      "close",
-      ">",
-      "ema:200"
-     ],
-     [
-      "rsi:14",
-      ">",
-      50.0
-     ],
-     [
-      "atrp:14",
-      "<",
-      2.0
-     ],
-     [
-      "volr:14",
-      ">",
-      1.2
-     ],
-     [
-      "htf:4h:trend",
-      "==",
-      1.0
-     ]
-    ],
-    "cooldown": 6,
-    "created": "2026-11-29T22:30Z",
-    "id": "RD5",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.2,
-    "name": "ATRTrendPull",
-    "origin": "ai:groq",
-    "stop": {
-     "k": 1.5,
-     "kind": "atr"
-    },
-    "tfs": [
-     "1h"
-    ],
-    "why": "Long on strong long‑term trend when volatility is low and volume is above average, reducing stop‑loss frequency"
-   },
-   "spec_id": "868dd236c1",
-   "streak": 26,
-   "t": 0.9868807936220846,
-   "tf": "1h",
-   "win": 41.77323103154305
-  },
   {
    "avg_r": 0.053276977562042756,
    "best_ladder": "H3",
@@ -4488,39 +4231,272 @@
    "t": 2.350956917214084,
    "tf": "15m",
    "win": 38.256658595641646
+  },
+  {
+   "avg_r": -0.0024176992176586716,
+   "best_ladder": null,
+   "cycle": 24,
+   "dd_pct": null,
+   "fails": [],
+   "family": "ribbon",
+   "iso": "2026-12-10T09:48Z",
+   "n": 6615,
+   "name": "Ribbon #530 × Session #522",
+   "origin": "crossover",
+   "pf": 0.9964523329078345,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "cost"
+   ],
+   "slot": "RD1",
+   "spec": {
+    "all": [
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "body",
+      ">",
+      0.4
+     ],
+     [
+      "hour",
+      "<",
+      16.0
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-12-10T06:24Z",
+    "family": "ribbon",
+    "id": "RD1",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "crossover",
+    "name": "Ribbon #530 × Session #522",
+    "origin": "crossover",
+    "parent": "d6be1b7785",
+    "stop": {
+     "k": 1.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "3eef1a36ef",
+   "streak": null,
+   "t": -0.11912250907195046,
+   "tf": "15m",
+   "win": 35.933484504913075
+  },
+  {
+   "avg_r": 0.008737553880682005,
+   "best_ladder": null,
+   "cycle": 24,
+   "dd_pct": null,
+   "fails": [],
+   "family": "ribbon",
+   "iso": "2026-12-10T09:48Z",
+   "n": 5907,
+   "name": "Ribbon #530 × Ribbon #530",
+   "origin": "crossover",
+   "pf": 1.0129001316175172,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "cost"
+   ],
+   "slot": "RD4",
+   "spec": {
+    "all": [
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "atrp:14",
+      "<",
+      1.5
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-12-10T06:24Z",
+    "family": "ribbon",
+    "id": "RD4",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "crossover",
+    "name": "Ribbon #530 × Ribbon #530",
+    "origin": "crossover",
+    "parent": "d6be1b7785",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "8a5f367edf",
+   "streak": null,
+   "t": 0.40841608636286303,
+   "tf": "15m",
+   "win": 36.22820382596919
+  },
+  {
+   "avg_r": 0.0024667073072001076,
+   "best_ladder": null,
+   "cycle": 24,
+   "dd_pct": null,
+   "fails": [],
+   "family": "momentum",
+   "iso": "2026-12-10T09:48Z",
+   "n": 1571,
+   "name": "Momentum #239",
+   "origin": "search",
+   "pf": 1.0035167033187435,
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "cost"
+   ],
+   "slot": "RD6",
+   "spec": {
+    "all": [
+     [
+      "ret:8",
+      ">",
+      1.0
+     ],
+     [
+      "rng",
+      ">",
+      1.2
+     ],
+     [
+      "closepos",
+      ">",
+      0.75
+     ],
+     [
+      "volr:20",
+      ">",
+      1.2
+     ],
+     [
+      "adx:14",
+      ">",
+      20.0
+     ]
+    ],
+    "cooldown": 12,
+    "created": "2026-12-10T06:24Z",
+    "family": "momentum",
+    "id": "RD6",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.5,
+    "name": "Momentum #239",
+    "origin": "search",
+    "stop": {
+     "k": 3.0,
+     "kind": "atr"
+    },
+    "tfs": [
+     "5m",
+     "15m"
+    ],
+    "why": "momentum idea (guided random search)"
+   },
+   "spec_id": "410092f7ad",
+   "streak": null,
+   "t": 0.058188703181020894,
+   "tf": "5m",
+   "win": 35.32781667727562
   }
  ],
- "rejected_now": [],
- "rejected_total": 42,
+ "rejected_now": [
+  {
+   "avg_r": -0.0024176992176586716,
+   "fails": [],
+   "n": 6615,
+   "name": "Ribbon #530 × Session #522",
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "cost"
+   ],
+   "slot": "RD1",
+   "t": -0.11912250907195046,
+   "tf": "15m",
+   "win": 35.933484504913075
+  },
+  {
+   "avg_r": 0.008737553880682005,
+   "fails": [],
+   "n": 5907,
+   "name": "Ribbon #530 × Ribbon #530",
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "cost"
+   ],
+   "slot": "RD4",
+   "t": 0.40841608636286303,
+   "tf": "15m",
+   "win": 36.22820382596919
+  },
+  {
+   "avg_r": 0.0024667073072001076,
+   "fails": [],
+   "n": 1571,
+   "name": "Momentum #239",
+   "reasons": [
+    "split/t",
+    "PF",
+    "win",
+    "cost"
+   ],
+   "slot": "RD6",
+   "t": 0.058188703181020894,
+   "tf": "5m",
+   "win": 35.32781667727562
+  }
+ ],
+ "rejected_total": 45,
  "repaired": 0,
  "slots": {
   "RD1": {
-   "avg_r": 0.07860005565693909,
-   "best_ladder": null,
-   "dd_pct": null,
-   "fail_reasons": [
-    "split/t",
-    "PF",
-    "win"
-   ],
-   "family": "ribbon",
-   "gate": null,
-   "n": 3388,
-   "name": "Ribbon #530 × Ribbon #530 · v6",
-   "origin": "mutation",
-   "pf": 1.1175542220620525,
-   "spec_id": "e308ad4349",
-   "status": "CAND",
-   "streak": null,
-   "symbols_positive": 0.8636363636363636,
-   "t": 2.6765507881308066,
-   "test_r": 0.16585416071564169,
-   "tf": "15m",
-   "train_r": 0.020373398934694645,
-   "win": 38.10507674144038
+   "freed": "Ribbon #530 × Session #522",
+   "status": "EMPTY"
   },
   "RD10": {
-   "avg_r": 0.10346021188171126,
+   "avg_r": 0.10317899374872816,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -4530,22 +4506,22 @@
    ],
    "family": null,
    "gate": null,
-   "n": 2226,
+   "n": 2227,
    "name": "1h Consolidation Breakout × Ribbon #530 · fix24",
    "origin": "improve",
-   "pf": 1.1558805859311658,
+   "pf": 1.1555267193688257,
    "spec_id": "4e1d27b1e0",
    "status": "CAND",
    "streak": null,
    "symbols_positive": 0.6666666666666666,
-   "t": 2.7801192299071524,
-   "test_r": 0.10943356090930377,
+   "t": 2.7740874727188327,
+   "test_r": 0.1080876806415469,
    "tf": "1h",
-   "train_r": 0.09947350477790232,
-   "win": 35.8041329739443
+   "train_r": 0.09990531109790371,
+   "win": 35.832959137853614
   },
   "RD11": {
-   "avg_r": 0.08441470062498428,
+   "avg_r": 0.0855843102858334,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -4554,22 +4530,22 @@
    ],
    "family": "ribbon",
    "gate": null,
-   "n": 3282,
+   "n": 3398,
    "name": "Ribbon #530 × Ribbon #530",
    "origin": "crossover",
-   "pf": 1.1463791643183463,
+   "pf": 1.1490888825059637,
    "spec_id": "260158c3cf",
    "status": "CAND",
    "streak": null,
-   "symbols_positive": 0.8636363636363636,
-   "t": 3.414796540851179,
-   "test_r": 0.15576667594530738,
+   "symbols_positive": 0.8260869565217391,
+   "t": 3.5311523138637613,
+   "test_r": 0.14145349119909797,
    "tf": "15m",
-   "train_r": 0.03683463785424572,
-   "win": 45.49055453991468
+   "train_r": 0.04830163803753123,
+   "win": 45.703354914655684
   },
   "RD12": {
-   "avg_r": 0.0843592251548511,
+   "avg_r": 0.08312310267268992,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -4579,46 +4555,47 @@
    ],
    "family": null,
    "gate": null,
-   "n": 4422,
+   "n": 4423,
    "name": "1h Consolidation Breakout × Ribbon #530 · v9",
    "origin": "mutation",
-   "pf": 1.1271472575086732,
+   "pf": 1.1250829931944055,
    "spec_id": "95d7dd32d2",
    "status": "CAND",
    "streak": null,
    "symbols_positive": 0.7916666666666666,
-   "t": 3.2580776853141193,
-   "test_r": 0.07546171784209921,
+   "t": 3.210134606537934,
+   "test_r": 0.07237793668327755,
    "tf": "1h",
-   "train_r": 0.0902920146144282,
-   "win": 36.092265943012215
+   "train_r": 0.09029194692495528,
+   "win": 36.08410581053584
   },
   "RD2": {
-   "avg_r": 0.09928474357285612,
+   "avg_r": 0.11162132813986601,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
     "split/t",
-    "PF"
+    "PF",
+    "win"
    ],
    "family": "ribbon",
    "gate": null,
-   "n": 2670,
+   "n": 2420,
    "name": "Ribbon #530 · v3",
    "origin": "mutation",
-   "pf": 1.1738165096442836,
+   "pf": 1.1750825774539226,
    "spec_id": "d6be1b7785",
    "status": "CAND",
    "streak": null,
-   "symbols_positive": 0.9130434782608695,
-   "t": 3.617435427438212,
-   "test_r": 0.1851144260193935,
+   "symbols_positive": 0.7727272727272727,
+   "t": 3.2814685112493924,
+   "test_r": 0.17685405460116388,
    "tf": "15m",
-   "train_r": 0.04206495527516452,
-   "win": 45.80524344569288
+   "train_r": 0.06813284383233413,
+   "win": 39.54545454545455
   },
   "RD3": {
-   "avg_r": 0.08078084716317914,
+   "avg_r": 0.08231362009405073,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -4627,47 +4604,26 @@
    ],
    "family": "ribbon",
    "gate": null,
-   "n": 3488,
+   "n": 3481,
    "name": "Ribbon #530 × Ribbon #530 · fix56",
    "origin": "improve",
-   "pf": 1.1393034884482829,
+   "pf": 1.1420211919157224,
    "spec_id": "a9300f33a3",
    "status": "CAND",
    "streak": null,
    "symbols_positive": 0.8333333333333334,
-   "t": 3.3613780580782606,
-   "test_r": 0.15606642886880318,
+   "t": 3.4191816786155576,
+   "test_r": 0.15102365959699476,
    "tf": "15m",
-   "train_r": 0.03054247619709347,
-   "win": 45.55619266055046
+   "train_r": 0.0364740199850464,
+   "win": 45.590347601264
   },
   "RD4": {
-   "avg_r": 0.051001915322527736,
-   "best_ladder": null,
-   "dd_pct": null,
-   "fail_reasons": [
-    "split/t",
-    "PF",
-    "win"
-   ],
-   "family": null,
-   "gate": null,
-   "n": 3165,
-   "name": "1h Consolidation Breakout × Ribbon #530",
-   "origin": "crossover",
-   "pf": 1.0765054225878583,
-   "spec_id": "e727a57102",
-   "status": "CAND",
-   "streak": null,
-   "symbols_positive": 0.7083333333333334,
-   "t": 1.798683020705571,
-   "test_r": 0.06441468903387049,
-   "tf": "1h",
-   "train_r": 0.04206006618163258,
-   "win": 35.57661927330174
+   "freed": "Ribbon #530 × Ribbon #530",
+   "status": "EMPTY"
   },
   "RD5": {
-   "avg_r": 0.11171521307713823,
+   "avg_r": 0.11558787259414412,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -4677,47 +4633,26 @@
    ],
    "family": "ribbon",
    "gate": null,
-   "n": 2597,
+   "n": 2592,
    "name": "Ribbon #530 · v4",
    "origin": "mutation",
-   "pf": 1.1718711830359994,
+   "pf": 1.1782459219553105,
    "spec_id": "5945029ac8",
    "status": "CAND",
    "streak": null,
    "symbols_positive": 0.7272727272727273,
-   "t": 3.356488752180539,
-   "test_r": 0.19635562725409655,
+   "t": 3.4671345015673247,
+   "test_r": 0.19633127686864485,
    "tf": "15m",
-   "train_r": 0.055270161517536415,
-   "win": 39.23758182518291
+   "train_r": 0.061741628071534965,
+   "win": 39.39043209876543
   },
   "RD6": {
-   "avg_r": 0.08793485863904674,
-   "best_ladder": null,
-   "dd_pct": null,
-   "fail_reasons": [
-    "split/t",
-    "PF",
-    "win"
-   ],
-   "family": null,
-   "gate": null,
-   "n": 2371,
-   "name": "1h Consolidation Breakout · v4",
-   "origin": "mutation",
-   "pf": 1.1314394956799751,
-   "spec_id": "ffda226625",
-   "status": "CAND",
-   "streak": null,
-   "symbols_positive": 0.6363636363636364,
-   "t": 2.4421815889456338,
-   "test_r": 0.12164612459437625,
-   "tf": "1h",
-   "train_r": 0.06543697439740981,
-   "win": 35.343736819907214
+   "freed": "Momentum #239",
+   "status": "EMPTY"
   },
   "RD7": {
-   "avg_r": 0.21895014698509244,
+   "avg_r": 0.21974205453595128,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -4729,19 +4664,19 @@
    "n": 798,
    "name": "Session #522 · fix72",
    "origin": "improve",
-   "pf": 1.3533473534314102,
+   "pf": 1.3547256604935,
    "spec_id": "56c8733644",
    "status": "CAND",
    "streak": null,
    "symbols_positive": 0.8181818181818182,
-   "t": 3.493380183771567,
-   "test_r": 0.40173517699430406,
+   "t": 3.5043877281629863,
+   "test_r": 0.4037099964492583,
    "tf": "4h",
    "train_r": 0.09658359969859091,
    "win": 38.721804511278194
   },
   "RD8": {
-   "avg_r": 0.0810523038278333,
+   "avg_r": 0.08161836495033588,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -4750,22 +4685,22 @@
    ],
    "family": "ribbon",
    "gate": null,
-   "n": 3377,
+   "n": 3376,
    "name": "Ribbon #530 × Ribbon #530 · fix30",
    "origin": "improve",
-   "pf": 1.1394926569684662,
+   "pf": 1.1404988214814615,
    "spec_id": "fe4629cbcf",
    "status": "CAND",
    "streak": null,
    "symbols_positive": 0.8333333333333334,
-   "t": 3.3123334556906876,
-   "test_r": 0.16088185757035217,
+   "t": 3.334069390244213,
+   "test_r": 0.15845962821333529,
    "tf": "15m",
-   "train_r": 0.027819467151553406,
-   "win": 45.543381699733494
+   "train_r": 0.030352909805490356,
+   "win": 45.556872037914694
   },
   "RD9": {
-   "avg_r": 0.07539474947556693,
+   "avg_r": 0.07417507828589215,
    "best_ladder": null,
    "dd_pct": null,
    "fail_reasons": [
@@ -4775,22 +4710,22 @@
    ],
    "family": null,
    "gate": null,
-   "n": 5673,
+   "n": 5675,
    "name": "1h Consolidation Breakout × Ribbon #530 · fix34",
    "origin": "improve",
-   "pf": 1.112691740968496,
+   "pf": 1.1107102976583243,
    "spec_id": "da5bf10a1b",
    "status": "CAND",
    "streak": null,
    "symbols_positive": 0.7727272727272727,
-   "t": 3.297372265161059,
-   "test_r": 0.07945833626062729,
+   "t": 3.2442400025112543,
+   "test_r": 0.07740052478133284,
    "tf": "1h",
-   "train_r": 0.07268409946026072,
-   "win": 37.228979375991536
+   "train_r": 0.07202478062226496,
+   "win": 37.21585903083701
   }
  },
- "stagnant": 1,
- "tested": 46,
- "ts": 1796843384.2271454
+ "stagnant": 2,
+ "tested": 40,
+ "ts": 1796896102.4400795
 }

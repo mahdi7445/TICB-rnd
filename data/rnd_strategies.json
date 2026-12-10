@@ -1,60 +1,7 @@
 {
- "cycle": 23,
- "set": "2026-12-09T15:38Z",
+ "cycle": 24,
+ "set": "2026-12-10T06:24Z",
  "slots": {
-  "RD1": {
-   "cycle0": 9,
-   "prescreen": {
-    "avg": 0.3475,
-    "n": 2481,
-    "t": 10.434,
-    "tf": "15m"
-   },
-   "set": "2026-12-03T05:39Z",
-   "spec": {
-    "all": [
-     [
-      "ema:21",
-      ">",
-      "ema:50"
-     ],
-     [
-      "close",
-      ">",
-      "ema:21"
-     ],
-     [
-      "low",
-      "<",
-      "ema:21"
-     ],
-     [
-      "adx:14",
-      ">",
-      28.6
-     ]
-    ],
-    "cooldown": 3,
-    "created": "2026-12-03T05:39Z",
-    "family": "ribbon",
-    "id": "RD1",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.3,
-    "move": "swap_stop",
-    "name": "Ribbon #530 × Ribbon #530 · v6",
-    "origin": "mutation",
-    "parent": "260158c3cf",
-    "stop": {
-     "k": 2.5,
-     "kind": "atr"
-    },
-    "tfs": [
-     "15m"
-    ],
-    "why": "ribbon idea (guided random search)"
-   },
-   "spec_id": "e308ad4349"
-  },
   "RD10": {
    "cycle0": 4,
    "prescreen": {
@@ -353,58 +300,6 @@
    },
    "spec_id": "a9300f33a3"
   },
-  "RD4": {
-   "cycle0": 3,
-   "prescreen": {
-    "avg": 0.4234,
-    "n": 1357,
-    "t": 9.371,
-    "tf": "1h"
-   },
-   "set": "2026-11-30T16:19Z",
-   "spec": {
-    "all": [
-     [
-      "close",
-      "x>",
-      "hh:24"
-     ],
-     [
-      "volr:14",
-      ">",
-      1.5
-     ],
-     [
-      "ema:9",
-      ">",
-      "ema:21"
-     ],
-     [
-      "close",
-      ">",
-      "ema:21"
-     ]
-    ],
-    "cooldown": 12,
-    "created": "2026-11-30T16:19Z",
-    "id": "RD4",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.3,
-    "move": "crossover",
-    "name": "1h Consolidation Breakout × Ribbon #530",
-    "origin": "crossover",
-    "parent": "b111d05bdf",
-    "stop": {
-     "k": 1.8,
-     "kind": "atr"
-    },
-    "tfs": [
-     "1h"
-    ],
-    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
-   },
-   "spec_id": "e727a57102"
-  },
   "RD5": {
    "cycle0": 3,
    "prescreen": {
@@ -472,53 +367,6 @@
     "why": "ribbon idea (guided random search)"
    },
    "spec_id": "5945029ac8"
-  },
-  "RD6": {
-   "cycle0": 3,
-   "prescreen": {
-    "avg": 0.3749,
-    "n": 1056,
-    "t": 7.365,
-    "tf": "1h"
-   },
-   "set": "2026-11-30T16:19Z",
-   "spec": {
-    "all": [
-     [
-      "atrp:14",
-      "<",
-      2.5
-     ],
-     [
-      "close",
-      "x>",
-      "hh:24"
-     ],
-     [
-      "htf:4h:trend",
-      "==",
-      1.0
-     ]
-    ],
-    "cooldown": 12,
-    "created": "2026-11-30T16:19Z",
-    "id": "RD6",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.3,
-    "move": "drop",
-    "name": "1h Consolidation Breakout · v4",
-    "origin": "mutation",
-    "parent": "b111d05bdf",
-    "stop": {
-     "k": 1.8,
-     "kind": "atr"
-    },
-    "tfs": [
-     "1h"
-    ],
-    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
-   },
-   "spec_id": "ffda226625"
   },
   "RD7": {
    "cycle0": 3,
