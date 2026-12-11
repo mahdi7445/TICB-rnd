@@ -1,6 +1,6 @@
 {
- "cycle": 24,
- "set": "2026-12-10T06:24Z",
+ "cycle": 25,
+ "set": "2026-12-10T20:44Z",
  "slots": {
   "RD10": {
    "cycle0": 4,
@@ -367,6 +367,74 @@
     "why": "ribbon idea (guided random search)"
    },
    "spec_id": "5945029ac8"
+  },
+  "RD6": {
+   "cycle0": 25,
+   "prescreen": {
+    "avg": 0.3488,
+    "n": 2092,
+    "t": 9.736,
+    "tf": "15m"
+   },
+   "set": "2026-12-10T20:44Z",
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      28.6
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "body",
+      ">",
+      0.34
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-12-10T20:44Z",
+    "family": "ribbon",
+    "id": "RD6",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "tweak",
+    "name": "Ribbon #530 · v4",
+    "origin": "mutation",
+    "parent": "5945029ac8",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "08c9e807fd"
   },
   "RD7": {
    "cycle0": 3,
