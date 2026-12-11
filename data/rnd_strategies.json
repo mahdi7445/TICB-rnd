@@ -1,16 +1,16 @@
 {
- "cycle": 25,
- "set": "2026-12-10T20:44Z",
+ "cycle": 26,
+ "set": "2026-12-11T12:43Z",
  "slots": {
   "RD10": {
-   "cycle0": 4,
+   "cycle0": 26,
    "prescreen": {
-    "avg": 0.4682,
-    "n": 1031,
-    "t": 8.856,
+    "avg": 0.4506,
+    "n": 1142,
+    "t": 9.013,
     "tf": "1h"
    },
-   "set": "2026-11-30T20:22Z",
+   "set": "2026-12-11T12:43Z",
    "spec": {
     "all": [
      [
@@ -34,20 +34,30 @@
       "ema:21"
      ],
      [
-      "adx:14",
+      "atrp:14",
+      "<",
+      1.5
+     ],
+     [
+      "volr:20",
       ">",
-      20.0
+      1.5
+     ],
+     [
+      "rng",
+      ">",
+      0.8
      ]
     ],
     "cooldown": 12,
-    "created": "2026-11-30T20:22Z",
+    "created": "2026-12-11T12:43Z",
     "id": "RD10",
     "max_stop_atr": 4.0,
     "min_risk_pct": 0.3,
     "move": "regime",
-    "name": "1h Consolidation Breakout × Ribbon #530 · fix24",
+    "name": "1h Consolidation Breakout × Ribbon #530 · fix23",
     "origin": "improve",
-    "parent": "e727a57102",
+    "parent": "95d7dd32d2",
     "stop": {
      "k": 1.8,
      "kind": "atr"
@@ -57,7 +67,7 @@
     ],
     "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
    },
-   "spec_id": "4e1d27b1e0"
+   "spec_id": "4bbb55f9b5"
   },
   "RD11": {
    "cycle0": 5,
@@ -299,6 +309,74 @@
     "why": "ribbon idea (guided random search)"
    },
    "spec_id": "a9300f33a3"
+  },
+  "RD4": {
+   "cycle0": 26,
+   "prescreen": {
+    "avg": 0.3595,
+    "n": 2008,
+    "t": 9.88,
+    "tf": "15m"
+   },
+   "set": "2026-12-11T12:43Z",
+   "spec": {
+    "all": [
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "ema:21",
+      ">",
+      "ema:50"
+     ],
+     [
+      "low",
+      "<",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "adx:14",
+      ">",
+      28.6
+     ],
+     [
+      "atrp:14",
+      ">",
+      0.25
+     ],
+     [
+      "body",
+      ">",
+      0.391
+     ]
+    ],
+    "cooldown": 3,
+    "created": "2026-12-11T12:43Z",
+    "family": "ribbon",
+    "id": "RD4",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "tweak",
+    "name": "Ribbon #530 · v2",
+    "origin": "mutation",
+    "parent": "08c9e807fd",
+    "stop": {
+     "k": 2.5,
+     "kind": "atr"
+    },
+    "tfs": [
+     "15m"
+    ],
+    "why": "ribbon idea (guided random search)"
+   },
+   "spec_id": "18a674ca71"
   },
   "RD5": {
    "cycle0": 3,
