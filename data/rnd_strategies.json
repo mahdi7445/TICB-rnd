@@ -1,7 +1,69 @@
 {
- "cycle": 26,
- "set": "2026-12-11T12:43Z",
+ "cycle": 27,
+ "set": "2026-12-11T20:59Z",
  "slots": {
+  "RD1": {
+   "cycle0": 27,
+   "prescreen": {
+    "avg": 0.5188,
+    "n": 871,
+    "t": 8.951,
+    "tf": "1h"
+   },
+   "set": "2026-12-11T20:59Z",
+   "spec": {
+    "all": [
+     [
+      "close",
+      "x>",
+      "hh:24"
+     ],
+     [
+      "volr:14",
+      ">",
+      1.5
+     ],
+     [
+      "ema:9",
+      ">",
+      "ema:21"
+     ],
+     [
+      "close",
+      ">",
+      "ema:21"
+     ],
+     [
+      "atrp:14",
+      "<",
+      1.2
+     ],
+     [
+      "volr:20",
+      ">",
+      1.5
+     ]
+    ],
+    "cooldown": 12,
+    "created": "2026-12-11T20:59Z",
+    "id": "RD1",
+    "max_stop_atr": 4.0,
+    "min_risk_pct": 0.3,
+    "move": "tighten",
+    "name": "1h Consolidation Breakout × Ribbon #530 · fix46",
+    "origin": "improve",
+    "parent": "95d7dd32d2",
+    "stop": {
+     "k": 1.8,
+     "kind": "atr"
+    },
+    "tfs": [
+     "1h"
+    ],
+    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
+   },
+   "spec_id": "e357c6b417"
+  },
   "RD10": {
    "cycle0": 26,
    "prescreen": {
@@ -121,68 +183,6 @@
     "why": "ribbon idea (guided random search)"
    },
    "spec_id": "260158c3cf"
-  },
-  "RD12": {
-   "cycle0": 5,
-   "prescreen": {
-    "avg": 0.4888,
-    "n": 1122,
-    "t": 9.589,
-    "tf": "1h"
-   },
-   "set": "2026-12-01T07:35Z",
-   "spec": {
-    "all": [
-     [
-      "close",
-      "x>",
-      "hh:24"
-     ],
-     [
-      "volr:14",
-      ">",
-      1.5
-     ],
-     [
-      "ema:9",
-      ">",
-      "ema:21"
-     ],
-     [
-      "close",
-      ">",
-      "ema:21"
-     ],
-     [
-      "atrp:14",
-      "<",
-      1.5
-     ],
-     [
-      "volr:20",
-      ">",
-      1.5
-     ]
-    ],
-    "cooldown": 12,
-    "created": "2026-12-01T07:35Z",
-    "id": "RD12",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.3,
-    "move": "add_filter",
-    "name": "1h Consolidation Breakout × Ribbon #530 · v9",
-    "origin": "mutation",
-    "parent": "da5bf10a1b",
-    "stop": {
-     "k": 1.8,
-     "kind": "atr"
-    },
-    "tfs": [
-     "1h"
-    ],
-    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
-   },
-   "spec_id": "95d7dd32d2"
   },
   "RD2": {
    "cycle0": 4,
@@ -634,63 +634,6 @@
     "why": "ribbon idea (guided random search)"
    },
    "spec_id": "fe4629cbcf"
-  },
-  "RD9": {
-   "cycle0": 4,
-   "prescreen": {
-    "avg": 0.4697,
-    "n": 1158,
-    "t": 9.377,
-    "tf": "1h"
-   },
-   "set": "2026-11-30T20:22Z",
-   "spec": {
-    "all": [
-     [
-      "close",
-      "x>",
-      "hh:24"
-     ],
-     [
-      "volr:14",
-      ">",
-      1.5
-     ],
-     [
-      "ema:9",
-      ">",
-      "ema:21"
-     ],
-     [
-      "close",
-      ">",
-      "ema:21"
-     ],
-     [
-      "atrp:14",
-      "<",
-      1.5
-     ]
-    ],
-    "cooldown": 12,
-    "created": "2026-11-30T20:22Z",
-    "id": "RD9",
-    "max_stop_atr": 4.0,
-    "min_risk_pct": 0.3,
-    "move": "regime",
-    "name": "1h Consolidation Breakout × Ribbon #530 · fix34",
-    "origin": "improve",
-    "parent": "e727a57102",
-    "stop": {
-     "k": 1.8,
-     "kind": "atr"
-    },
-    "tfs": [
-     "1h"
-    ],
-    "why": "Rides major 1h structural breakouts following multi-bar volatility compression."
-   },
-   "spec_id": "da5bf10a1b"
   }
  }
 }
