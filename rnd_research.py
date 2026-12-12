@@ -616,7 +616,7 @@ def prescreen(cands: List[Dict[str, Any]], datasets: Dict[str, Dict[str, Dict[st
             scored.append(dict(best, spec=dict(spec, tfs=[best["tf"]] if len(spec["tfs"]) == 1 else spec["tfs"])))
         if (k + 1) % 10 == 0:
             log(f"[prescreen] {k + 1}/{len(cands)} candidates")
-    scored.sort(key=lambda r: -r["t"])
+    scored.sort(key=lambda r: -_edge_t(r["t"], r["avg"]))   # p1rnd2: edge size counts, not only t
     return scored
 
 
@@ -818,14 +818,15 @@ def cmd_prepare(a) -> int:
     archive = [x for x in prev.get("archive", []) if isinstance(x, dict) and x.get("spec")]
     archive.sort(key=lambda x: -float(x.get("score", 0)))
     n_mut = min(cfg["cands"] // 4, len(archive) * 4)
+    _mp = _diverse_top(archive, 5, 2)   # p1rnd2: at most 2 parents per family
     for k in range(n_mut):
-        m = mutate(archive[k % max(1, min(5, len(archive)))]["spec"], r, mw, wild=explore)
+        m = mutate(_mp[k % max(1, len(_mp))]["spec"], r, mw, wild=explore)   # p1rnd2
         if m:
             cands.append(m)
     crossed = 0
     if len(archive) >= 2:
         for _ in range(max(2, cfg["cands"] // 10)):
-            pa, pb = r.sample(archive[:8], 2)
+            pa, pb = r.sample(_diverse_top(archive, 8, 2), 2)   # p1rnd2
             c_ = crossover(pa["spec"], pb["spec"], r)
             if c_:
                 cands.append(c_)
@@ -1078,7 +1079,7 @@ def cmd_finalize(a) -> int:
             close = (float(gt.get("passed", 0)) / max(1, float(gt.get("total", 1)))) * 3.0      # هرچه به معیارهای ادمین نزدیک‌تر، امتیاز بیشتر ⇒ والد بهتر برای بهبود
             close += (float(gt.get("goal_passed", 0)) / max(1, float(gt.get("goal_total", 1) or 1))) * 1.5 if gt.get("goal_total") else 0.0   # 🏆 نزدیک‌تر به اهداف (وین‌ریت/PF/استاپ/روند) ⇒ والدِ بهتر
             archive.append({"spec_id": rec["spec_id"], "spec": rec["spec"], "status": status,
-                            "score": float(v.get("t", 0) or 0) + close + (3.0 if status in ("PASS", "CAND") else 0.0),
+                            "score": _edge_t(v.get("t"), v.get("avg_r")) + close + (3.0 if status in ("PASS", "CAND") else 0.0),   # p1rnd2
                             "fails": [c["k"] for c in (gt.get("checks") or []) if c.get("ok") is False]})
     archive.sort(key=lambda x: -float(x.get("score", 0)))
     # 🔓 ردشده‌ها «همان لحظه» از اسلات حذف می‌شوند (جا برای کشف باز می‌شود)؛ خودشان در کتابخانه‌ی دائمی و فهرست «ردشده‌های اخیر» می‌مانند و والدِ اصلاحِ بعدی‌اند
@@ -1126,7 +1127,8 @@ def cmd_finalize(a) -> int:
     hist = (prev.get("history") or [])[-40:] + (prep.get("history") or [])[:12]
     n_free = sum(1 for x in slots.values() if x.get("status") == "EMPTY")
     results = {"ts": time.time(), "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "cycle": cycle,
-               "tested": prep.get("candidates"), "prescreened": prep.get("tested"), "slots": slots, "archive": archive[:15], "history": hist[-50:],
+               "tested": prep.get("candidates"), "prescreened": prep.get("tested"), "slots": slots, "archive": _diverse_top(archive, 24, 4),   # p1rnd2: more parents, at most 4 per family
+                    "history": hist[-50:],
                "gate": gate, "improved": prep.get("improved", 0), "repaired": prep.get("repaired", 0), "crossed": prep.get("crossed", 0),
                "rejected": rejected, "rejected_now": [{k: x.get(k) for k in ("slot", "name", "tf", "avg_r", "t", "win", "n", "fails", "reasons")} for x in rejected_now],
                "rejected_total": rejected_total, "move_stats": move_stats, "stagnant": stagnant,
@@ -1302,3 +1304,38 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# --- p1rnd2 ---
+# «تنوعِ والدین» و «امتیازِ دارای اندازه‌ی لبه»: پیش‌تر والدینِ جهش/تلاقی همیشه ۵ و ۸ تای برترِ آرشیو (همه از یک خانواده، t≈۸ به‌خاطر n بسیار بزرگ و میانگین فقط +۰٫۰۸R) بودند،
+# پس فرزندانشان هم همان خانواده می‌شد و اسلات‌ها پر از نسخه‌های Ribbon بود.
+def _fam_of(spec: Dict[str, Any]) -> str:
+    spec = spec or {}
+    return str(spec.get("family") or str(spec.get("name") or "?").split(" ")[0]).lower()
+
+
+def _diverse_top(items: List[Dict[str, Any]], k: int, per_fam: int = 2) -> List[Dict[str, Any]]:
+    """اولین k مورد (به ترتیب ورودی) با سقفِ per_fam برای هر خانواده؛ اگر کم آمد با بقیه (به ترتیب) پر می‌شود."""
+    out: List[Dict[str, Any]] = []
+    cnt: Dict[str, int] = {}
+    for x in items:
+        f = _fam_of((x or {}).get("spec") or x)
+        if cnt.get(f, 0) < per_fam:
+            out.append(x)
+            cnt[f] = cnt.get(f, 0) + 1
+        if len(out) >= k:
+            return out
+    for x in items:
+        if x not in out:
+            out.append(x)
+            if len(out) >= k:
+                break
+    return out
+
+
+def _edge_t(t: float, avg: float) -> float:
+    """امتیاز = min(t, 4) + 10 × (میانگین R پس از کارمزد، بین −0٫۱ و +0٫۵): دقتِ آماری تا یک حد، بعد از آن «اندازه‌ی لبه» تعیین می‌کند."""
+    try:
+        return min(float(t or 0.0), 4.0) + 10.0 * max(-0.1, min(float(avg or 0.0), 0.5))
+    except Exception:  # noqa: BLE001
+        return 0.0
