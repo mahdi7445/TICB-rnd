@@ -9,7 +9,11 @@
   }
  ],
  "settings": {
-  "ai_calls_day": 6,
+  "ai_calls_day": 24,
+  "ai_claude": false,
+  "ai_deepseek": false,
+  "ai_grok": false,
+  "ai_openai": false,
   "g_on": false,
   "goal_on": false,
   "new_auto": false
