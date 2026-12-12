@@ -16,6 +16,7 @@
   "ai_openai": false,
   "g_on": false,
   "goal_on": false,
+  "goal_strict": true,
   "new_auto": false
  },
  "slots": {
